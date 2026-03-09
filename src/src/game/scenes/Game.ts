@@ -1,10 +1,12 @@
 import { Scene } from 'phaser';
+import { HUD } from '../UI/HUD';
 
 export class Game extends Scene
 {
     camera: Phaser.Cameras.Scene2D.Camera;
     background: Phaser.GameObjects.Image;
     msg_text : Phaser.GameObjects.Text;
+    private hud!: HUD;
 
     constructor ()
     {
@@ -15,11 +17,9 @@ export class Game extends Scene
     {
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x00ff00);
-
+        this.hud = new HUD(this)
        
-
-        this.scene.launch("HUDScene");
-
+        this.msg_text = this.add.text(512, 384, 'Game Scene', )
 
         this.input.once('pointerdown', () => {
 
