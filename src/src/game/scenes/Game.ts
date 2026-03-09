@@ -20,11 +20,17 @@ export class Game extends Scene
         this.hud = new HUD(this)
        
         this.msg_text = this.add.text(512, 384, 'Game Scene', )
+        this.msg_text.setInteractive({ cursor: "pointer"})
 
+        this.msg_text.on('pointerdown', () => {
+
+            this.hud.popups.show("Hello World!");
+        })
         this.input.once('pointerdown', () => {
 
             this.scene.start('GameOver');
 
         });
+        
     }
 }
