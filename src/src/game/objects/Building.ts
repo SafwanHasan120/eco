@@ -9,5 +9,15 @@ export class Building extends Phaser.GameObjects.Container{
         this.shape = scene.add.graphics();
         //this.shape.drawBuilding(0x6699ff);
 
+        const color = 0x6699ff;
+        this.shape.fillStyle(color, 1);
+        this.shape.lineStyle(2, 0xffffff, 1);
+
+
+        this.shape.fillRect(-25, -25, 50, 50); 
+        this.shape.strokeRect(-25, -25, 50, 50);
+        this.add(this.shape);
+        scene.add.existing(this);
+
     }
 }

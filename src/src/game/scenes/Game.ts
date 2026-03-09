@@ -1,14 +1,30 @@
 import { Scene } from 'phaser';
+import { Building } from '../objects/Building';
+import { BuildingInfo } from '../objects/BuildingInfo';
 
 export class Game extends Scene
 {
     camera: Phaser.Cameras.Scene2D.Camera;
     background: Phaser.GameObjects.Image;
     msg_text : Phaser.GameObjects.Text;
+    default_building: BuildingInfo = 
+            {
+                id: "bld_power_01",
+                name: "Solar Array",
+                texture: "textures/buildings/solar_panel.png",
+                width: 2,
+                height: 2,
+                cost: 1500,
+                electricityGenerator: true,
+                electricityUsage: -50, // Negative usage often indicates production
+                description: "A high-efficiency photovoltaic array that converts sunlight into clean energy."
+            };
 
     constructor ()
     {
+        
         super('Game');
+        
     }
 
     create ()
@@ -25,7 +41,9 @@ export class Game extends Scene
             align: 'center'
         });
         this.msg_text.setOrigin(0.5);
-
+        const bigBuilding = new Building(this, 200, 200, this.default_building);
+        this.add.existing(bigBuilding);
+        //bigBuilding.setDepth(1);
         this.input.once('pointerdown', () => {
 
             this.scene.start('GameOver');
