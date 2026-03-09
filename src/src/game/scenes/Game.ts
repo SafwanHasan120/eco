@@ -1,6 +1,7 @@
 import { Scene } from 'phaser';
 import { Building } from '../objects/Building';
 import { BuildingInfo } from '../objects/BuildingInfo';
+import { HUD } from '../UI/HUD';
 
 export class Game extends Scene
 {
@@ -19,6 +20,7 @@ export class Game extends Scene
                 electricityUsage: -50, // Negative usage often indicates production
                 description: "A high-efficiency photovoltaic array that converts sunlight into clean energy."
             };
+    private hud!: HUD;
 
     constructor ()
     {
@@ -44,6 +46,10 @@ export class Game extends Scene
         const bigBuilding = new Building(this, 200, 200, this.default_building);
         this.add.existing(bigBuilding);
         //bigBuilding.setDepth(1);
+        this.hud = new HUD(this)
+       
+        this.msg_text = this.add.text(512, 384, 'Game Scene', )
+
         this.input.once('pointerdown', () => {
 
             this.scene.start('GameOver');
