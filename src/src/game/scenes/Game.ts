@@ -12,9 +12,10 @@ export class Game extends Scene
             {
                 id: "bld_power_01",
                 name: "Solar Array",
-                texture: "textures/buildings/solar_panel.png",
-                width: 2,
-                height: 2,
+                //texture: "textures/buildings/solar_panel.png",
+                texture: "0x6699ff",
+                width: 200,
+                height: 200,
                 cost: 1500,
                 electricityGenerator: true,
                 electricityUsage: -50, // Negative usage often indicates production
