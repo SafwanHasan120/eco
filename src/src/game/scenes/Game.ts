@@ -46,7 +46,12 @@ export class Game extends Scene
         //bigBuilding.setDepth(1);
         this.hud = new HUD(this);
        
-        this.msg_text = this.add.text(512, 384, 'Game Scene', );
+        this.msg_text.setInteractive({ cursor: "pointer"})
+
+        this.msg_text.on('pointerdown', () => {
+
+            this.hud.popups.show("Test HUD Popup");
+        })
 
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
             const snappedX = Math.floor(pointer.x/building_spacing) * building_spacing;
