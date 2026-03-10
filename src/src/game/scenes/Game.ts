@@ -24,13 +24,14 @@ export class Game extends Scene
 
         this.msg_text.on('pointerdown', () => {
 
-            this.hud.popups.show("Hello World!");
+            this.hud.popups.show("Benjamin Netyanhu please save me!");
         })
-        this.input.once('pointerdown', () => {
+        /*this.input.once('pointerdown', () => {
 
             this.scene.start('GameOver');
 
         });
+        */
         
     }
 }

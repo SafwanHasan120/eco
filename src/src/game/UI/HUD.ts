@@ -1,6 +1,6 @@
 import Phaser from 'phaser'
 import { StatPanel } from './StatPanel'
-import { PopupManager } from './popupmanager'
+import { PopupManager } from './PopupManager'
 
 export class HUD{
     private scene : Phaser.Scene

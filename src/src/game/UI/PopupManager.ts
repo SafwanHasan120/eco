@@ -10,6 +10,8 @@ export class PopupManager{
         if(this.active){
             this.active.destroy()
         }
+        this.active = new InfoPopup(this.scene, data);
+        this.active.setDepth(1000); // Ensure it is on top of other UI elements
     }
     close(){
         if(this.active){
