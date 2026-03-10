@@ -5,9 +5,10 @@ export interface BuildingInfo {
     width: number;
     height: number;
     cost: number;
-    electricityGenerator: boolean;
+    electricityGenerator: number;
     electricityUsage: number;
     //materials: materialOptions;
     description: string;   
+    storage?: number;
      
 }

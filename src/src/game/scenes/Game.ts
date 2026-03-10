@@ -20,7 +20,7 @@ export class Game extends Scene
                 width: 68,
                 height: 68,
                 cost: 1500,
-                electricityGenerator: true,
+                electricityGenerator: 55,
                 electricityUsage: -50, // Negative usage often indicates production
                 description: "A high-efficiency photovoltaic array that converts sunlight into clean energy."
             };
