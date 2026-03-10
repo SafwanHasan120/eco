@@ -18,15 +18,15 @@ export class Building extends Phaser.GameObjects.Container{
         this.startX = this.stats.width/2;
         this.startY = this.stats.height/2;
 
-        this.shape.fillRect(this.startX * -1, this.startY * -1, this.stats.width, this.stats.height); 
-        this.shape.strokeRect(this.startX * -1, this.startY * -1, this.stats.width, this.stats.height);
+        this.shape.fillRect(0, 0, this.stats.width, this.stats.height); 
+        this.shape.strokeRect(0, 0, this.stats.width, this.stats.height);
         this.add(this.shape);
         scene.add.existing(this);
         this.setInteractive(
-            new Phaser.Geom.Rectangle(this.startX * -1, this.startY * -1, this.stats.width, this.stats.height),
+            new Phaser.Geom.Rectangle(0, 0, this.stats.width, this.stats.height),
             Phaser.Geom.Rectangle.Contains
         );
-        this.on('pointerdown', () => {
+        this.on('pointerover', () => {
             this.setAlpha(this.alpha * 0.7); 
             this.alpha
         });
