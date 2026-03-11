@@ -45,7 +45,8 @@ export class Game extends Scene
         //this.add.existing(bigBuilding);
         //bigBuilding.setDepth(1);
         this.hud = new HUD(this);
-       
+        this.msg_text = this.add.text(512, 384, 'Game Scene', )
+
         this.msg_text.setInteractive({ cursor: "pointer"})
 
         this.msg_text.on('pointerdown', () => {
