@@ -9,7 +9,6 @@ export class Game extends Scene
 
     camera: Phaser.Cameras.Scene2D.Camera;
     background: Phaser.GameObjects.Image;
-    msg_text : Phaser.GameObjects.Text;
     all_buildings: Building[] = [];
     default_building: BuildingInfo = 
             {
@@ -35,6 +34,7 @@ export class Game extends Scene
 
     create ()
     {
+        this.input.mouse?.disableContextMenu();
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x00ff00);
 
@@ -45,19 +45,13 @@ export class Game extends Scene
         //this.add.existing(bigBuilding);
         //bigBuilding.setDepth(1);
         this.hud = new HUD(this);
-        this.msg_text = this.add.text(512, 384, 'Game Scene', )
-
-        this.msg_text.setInteractive({ cursor: "pointer"})
-
-        this.msg_text.on('pointerdown', () => {
-
-            this.hud.popups.show("Test HUD Popup");
-        })
-
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+            if(pointer.leftButtonDown()) {
+                return
+            }
             const snappedX = Math.floor(pointer.x/building_spacing) * building_spacing;
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
-            this.all_buildings.push(new Building(this, snappedX, snappedY, this.default_building));
+            this.all_buildings.push(new Building(this, snappedX, snappedY, this.default_building, this.hud));
             this.add.existing(this.all_buildings[this.all_buildings.length-1]);
         })
     }

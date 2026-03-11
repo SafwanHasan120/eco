@@ -1,14 +1,17 @@
 import { BuildingInfo } from "./BuildingInfo";
+import { HUD } from "../UI/HUD";
 
 export class Building extends Phaser.GameObjects.Container{
     public stats: BuildingInfo;
     private shape: Phaser.GameObjects.Graphics;
     private startX: number;
     private startY: number;
-    constructor(scene: Phaser.Scene, x: number, y: number, data: BuildingInfo) {
+    private hud!: HUD;
+    constructor(scene: Phaser.Scene, x: number, y: number, data: BuildingInfo, hud: HUD) {
         super(scene, x, y);
         this.stats = data;
         this.shape = scene.add.graphics();
+        this.hud = hud;
         //this.shape.drawBuilding(0x6699ff);
 
         const color = parseInt(this.stats.texture, 16);
@@ -26,9 +29,11 @@ export class Building extends Phaser.GameObjects.Container{
             new Phaser.Geom.Rectangle(0, 0, this.stats.width, this.stats.height),
             Phaser.Geom.Rectangle.Contains
         );
-        this.on('pointerover', () => {
-            this.setAlpha(this.alpha * 0.7); 
-            this.alpha
+        this.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+            if(pointer.rightButtonDown()) {
+                return;
+            }
+            hud.popups.show(this.stats);
         });
 
     }
