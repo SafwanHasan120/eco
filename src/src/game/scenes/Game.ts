@@ -2,6 +2,8 @@ import { Scene } from 'phaser';
 import { Building } from '../objects/Building';
 import { BuildingInfo } from '../objects/BuildingInfo';
 import { HUD } from '../UI/HUD';
+import { EnergySystem } from '../systems/EnergySystem';
+import { StatPanel } from '../UI/StatPanel';
 const building_spacing: number = 68;
 export class Game extends Scene
 {
@@ -10,7 +12,8 @@ export class Game extends Scene
     camera: Phaser.Cameras.Scene2D.Camera;
     background: Phaser.GameObjects.Image;
     msg_text : Phaser.GameObjects.Text;
-    all_buildings: Building[] = [];
+    all_buildings: EnergySystem = new EnergySystem();
+    stats: StatPanel = new StatPanel(this, []);
     default_building: BuildingInfo = 
             {
                 id: "bld_power_01",
@@ -54,11 +57,27 @@ export class Game extends Scene
             this.hud.popups.show("Test HUD Popup");
         })
 
+
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
             const snappedX = Math.floor(pointer.x/building_spacing) * building_spacing;
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
-            this.all_buildings.push(new Building(this, snappedX, snappedY, this.default_building));
-            this.add.existing(this.all_buildings[this.all_buildings.length-1]);
+            this.all_buildings.addBuilding(new Building(this, snappedX, snappedY, this.default_building));
+            this.add.existing(this.all_buildings.buildings[this.all_buildings.buildings.length-1]);
         })
+
     }
+
+    update() {
+        // Prepare the new strings based on the EnergySystem state
+        const stats2 = [
+            `Energy: ${this.all_buildings.stored_energy} / ${this.all_buildings.max_storage}`,
+            `Production: ${this.all_buildings.total_production}`,
+            `Usage: ${this.all_buildings.total_usage}`,
+            `Net: ${this.all_buildings.total_production - this.all_buildings.total_usage}`
+        ];
+    
+        // Update the UI panel
+        this.stats.updateStats(stats2);
+    }
+
 }

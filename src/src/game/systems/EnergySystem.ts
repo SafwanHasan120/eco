@@ -4,12 +4,18 @@ export class EnergySystem{
     public max_storage: number = 0;
     public total_production: number = 0;
     public total_usage: number = 0;
-    constructor(Buildings: Building[]){
-        Buildings.forEach((Building) => {
-            this.total_usage += Building.stats.electricityUsage;
-            this.total_production += Building.stats.electricityGenerator;
-            if(Building.stats.storage != undefined)
-                this.max_storage += Building.stats.storage;
-        });
+    public buildings: Building[];
+    constructor(){{
+            this.buildings = [];
+        };
+    }
+    public addBuilding(building: Building) {
+        this.buildings.push(building);
+        this.total_usage += building.stats.electricityUsage;
+        this.total_production += building.stats.electricityGenerator;
+        
+        if (building.stats.storage !== undefined) {
+            this.max_storage += building.stats.storage;
+        }
     }
 }

@@ -2,20 +2,33 @@ import Phaser from 'phaser';
 
 export class StatPanel{
     private container : Phaser.GameObjects.Container;
-    private score_text : Phaser.GameObjects.Text;
+    private score_texts : Phaser.GameObjects.Text[] = [];
 
 
-    constructor(scene: Phaser.Scene){
+    constructor(scene: Phaser.Scene, content: string[]){
         this.container = scene.add.container(10, 10);
         this.container.setScrollFactor(0);
+        content.forEach((element, index) => {
+            const textObj = scene.add.text(10, index * 30, element, {
+                fontFamily: 'Arial Black', 
+                fontSize: 24, 
+                color: '#ffffff',
+                stroke: '#000000', 
+                strokeThickness: 4,
+                align: 'left'
+            });
 
+            this.score_texts.push(textObj);
+            this.container.add(textObj);
+        });
+        
+    }
 
-        this.score_text = scene.add.text(10, 10, 'Score: 0', {
-            fontFamily: 'Arial Black', fontSize: 24, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 4,
-            align: 'left'
-        }).setScrollFactor(0);
-
-        this.container.add(this.score_text);
+    public updateStats(newContent: string[]) {
+        newContent.forEach((text, index) => {
+            if (this.score_texts[index]) {
+                this.score_texts[index].setText(text    );
+            }
+        });
     }
 }
