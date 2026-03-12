@@ -10,7 +10,7 @@ export class HUD{
     constructor(scene:Phaser.Scene){
         this.scene = scene
 
-        this.stats = new StatPanel(scene)
+        this.stats = new StatPanel(scene, [])
         this.popups = new PopupManager(scene)
     }
 }

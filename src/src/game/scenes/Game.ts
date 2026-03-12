@@ -12,8 +12,8 @@ export class Game extends Scene
     camera: Phaser.Cameras.Scene2D.Camera;
     background: Phaser.GameObjects.Image;
     msg_text : Phaser.GameObjects.Text;
-    all_buildings: EnergySystem = new EnergySystem();
-    stats: StatPanel = new StatPanel(this, []);
+    all_buildings: EnergySystem;
+    stats!: StatPanel;
     default_building: BuildingInfo = 
             {
                 id: "bld_power_01",
@@ -35,9 +35,13 @@ export class Game extends Scene
         super('Game');
         
     }
+    init(){
+        this.all_buildings = new EnergySystem();
+    }
 
     create ()
     {
+        console.log("Scene Create Started");
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x00ff00);
 
@@ -49,6 +53,13 @@ export class Game extends Scene
         //bigBuilding.setDepth(1);
         this.hud = new HUD(this);
         this.msg_text = this.add.text(512, 384, 'Game Scene', )
+
+        this.stats = new StatPanel(this, [
+            "Energy: 0 / 0",
+            "Production: 0",
+            "Usage: 0",
+            "Net: 0"
+        ]);
 
         this.msg_text.setInteractive({ cursor: "pointer"})
 
