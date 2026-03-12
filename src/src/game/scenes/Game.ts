@@ -66,7 +66,7 @@ export class Game extends Scene
             }
             const snappedX = Math.floor(pointer.x/building_spacing) * building_spacing;
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
-            this.all_buildings.addBuilding(new Building(this, snappedX, snappedY, this.default_building));
+            this.all_buildings.addBuilding(new Building(this, snappedX, snappedY, this.default_building, this.hud));
             this.add.existing(this.all_buildings.buildings[this.all_buildings.buildings.length-1]);
         })
 
