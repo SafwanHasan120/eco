@@ -42,6 +42,7 @@ export class Game extends Scene
     create ()
     {
         console.log("Scene Create Started");
+        this.input.mouse?.disableContextMenu();
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x00ff00);
 
@@ -52,7 +53,6 @@ export class Game extends Scene
         //this.add.existing(bigBuilding);
         //bigBuilding.setDepth(1);
         this.hud = new HUD(this);
-        this.msg_text = this.add.text(512, 384, 'Game Scene', )
 
         this.stats = new StatPanel(this, [
             "Energy: 0 / 0",
@@ -60,16 +60,10 @@ export class Game extends Scene
             "Usage: 0",
             "Net: 0"
         ]);
-
-        this.msg_text.setInteractive({ cursor: "pointer"})
-
-        this.msg_text.on('pointerdown', () => {
-
-            this.hud.popups.show("Test HUD Popup");
-        })
-
-
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+            if(pointer.leftButtonDown()) {
+                return
+            }
             const snappedX = Math.floor(pointer.x/building_spacing) * building_spacing;
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
             this.all_buildings.addBuilding(new Building(this, snappedX, snappedY, this.default_building));
