@@ -66,8 +66,8 @@ export class Game extends Scene
             }
             const snappedX = Math.floor(pointer.x/building_spacing) * building_spacing;
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
-            this.all_buildings.addBuilding(new Building(this, snappedX, snappedY, this.default_building, this.hud));
-            this.add.existing(this.all_buildings.buildings[this.all_buildings.buildings.length-1]);
+            this.all_buildings.addBuilding(snappedX, snappedY, new Building(this, snappedX, snappedY, this.default_building, this.hud));
+            this.add.existing(this.all_buildings.getBuilding(snappedX, snappedY));
         })
 
     }
@@ -77,8 +77,8 @@ export class Game extends Scene
         const stats2 = [
             `Energy: ${this.all_buildings.stored_energy} / ${this.all_buildings.max_storage}`,
             `Production: ${this.all_buildings.total_production}`,
-            `Usage: ${this.all_buildings.total_usage}`,
-            `Net: ${this.all_buildings.total_production - this.all_buildings.total_usage}`
+            `Usage: ${-1*this.all_buildings.total_usage}`,
+            `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`
         ];
     
         // Update the UI panel
