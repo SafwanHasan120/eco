@@ -1,5 +1,5 @@
-import { Building } from '../objects/Building';
-export class EnergySystem{
+import { Building } from '../objects/Buildings/Building';
+export class BuildingSystem{
     public stored_energy: number = 0;
     public max_storage: number = 0;
     public total_production: number = 0;
