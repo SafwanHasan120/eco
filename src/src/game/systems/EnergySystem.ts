@@ -7,6 +7,7 @@ export class EnergySystem{
     public total_production: number = 0;
     public total_usage: number = 0;
     private worldMap: WorldMap = {};
+    public money: number = 0
     //public buildings: Building[];
     
     constructor(){{
@@ -38,6 +39,13 @@ export class EnergySystem{
         else{
             return this.worldMap[this.getCoordKey(x, y)];
         }
-        
+    }
+    incrementMoney(frameRate: number): number{
+        this.money += (this.total_production + this.total_usage)/frameRate;
+        return this.money;
+    }
+    spendMoney(price: number): number{
+        this.money -= price;
+        return this.money;
     }
 }

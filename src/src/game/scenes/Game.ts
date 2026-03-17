@@ -22,7 +22,7 @@ export class Game extends Scene
                 texture: "0x6699ff",
                 width: 68,
                 height: 68,
-                cost: 1500,
+                cost: 25,
                 electricityGenerator: 55,
                 electricityUsage: -50, // Negative usage often indicates production
                 description: "A high-efficiency photovoltaic array that converts sunlight into clean energy."
@@ -68,14 +68,16 @@ export class Game extends Scene
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
             this.all_buildings.addBuilding(snappedX, snappedY, new Building(this, snappedX, snappedY, this.default_building, this.hud));
             this.add.existing(this.all_buildings.getBuilding(snappedX, snappedY));
+            this.all_buildings.spendMoney(this.all_buildings.getBuilding(snappedX, snappedY).stats.cost)
         })
 
     }
 
     update() {
         // Prepare the new strings based on the EnergySystem state
+        var money = this.all_buildings.incrementMoney(60);
         const stats2 = [
-            `Energy: ${this.all_buildings.stored_energy} / ${this.all_buildings.max_storage}`,
+            `Money: ${Math.floor(money)}`,
             `Production: ${this.all_buildings.total_production}`,
             `Usage: ${-1*this.all_buildings.total_usage}`,
             `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`
