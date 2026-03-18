@@ -1,5 +1,5 @@
-import { BuildingInfo } from "./BuildingInfo";
-import { HUD } from "../UI/HUD";
+import { BuildingInfo } from "../BuildingInfo";
+import { HUD } from "../../UI/HUD";
 
 export class Building extends Phaser.GameObjects.Container{
     public stats: BuildingInfo;
@@ -12,10 +12,16 @@ export class Building extends Phaser.GameObjects.Container{
         this.stats = data;
         this.shape = scene.add.graphics();
         this.hud = hud;
-        //this.shape.drawBuilding(0x6699ff);
 
-        const color = parseInt(this.stats.texture, 16);
-        this.shape.fillStyle(color, 1);
+        if(this.stats.type === "industrial") {
+            this.shape.fillStyle(0xff0000, 1);
+        } else if(this.stats.type === "residential") {
+            this.shape.fillStyle(0x9d00ff, 1);
+        } else if(this.stats.type === "commercial") {
+            this.shape.fillStyle(0xfff000, 1);
+        }
+        //const color = parseInt(this.stats.texture, 16);
+        //this.shape.fillStyle(color, 1);
         this.shape.lineStyle(2, 0xffffff, 1);
 
         this.startX = this.stats.width/2;
