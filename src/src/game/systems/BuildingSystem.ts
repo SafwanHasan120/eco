@@ -6,7 +6,12 @@ export class BuildingSystem{
     public total_production: number = 0;
     public total_usage: number = 0;
     private worldMap: WorldMap = {};
-    public money: number = 0
+    public money: number = 0;
+    public resCount: number = 0;
+    public comCount: number = 0;
+    public indCount: number = 0;
+    public sustainability: number = 0;
+    public happiness: number = 0;
     //public buildings: Building[];
     
     constructor(){{
@@ -21,7 +26,6 @@ export class BuildingSystem{
 
     addBuilding(x: number, y: number, building: Building): void {
         const key = this.getCoordKey(x, y);
-
         if (this.worldMap[key]) {
             console.error("Slot already taken!");
             return;
@@ -29,8 +33,15 @@ export class BuildingSystem{
         this.total_usage += building.stats.electricityUsage;
         this.total_production += building.stats.electricityGenerator;
         this.worldMap[key] = building;
-
+        if(building.stats.type === "industrial") {
+            this.indCount++;
+        } else if(building.stats.type === "residential") {
+            this.resCount++;
+        } else if(building.stats.type === "commercial") {
+            this.comCount++;
+        }
     }
+
     getBuilding(x: number, y: number): Building {
         if (this.worldMap[this.getCoordKey(x, y)] != undefined){
             return this.worldMap[this.getCoordKey(x, y)];
@@ -40,7 +51,13 @@ export class BuildingSystem{
         }
     }
     incrementMoney(frameRate: number): number{
-        this.money += (this.total_production + this.total_usage)/frameRate;
+        var moneyIncrement = (this.total_production + this.total_usage);
+        this.happiness = this.resCount + this.comCount/2 - this.indCount;
+        this.sustainability = this.resCount - this.comCount/2 - this.indCount;
+        moneyIncrement += this.resCount * this.sustainability;
+        moneyIncrement += this.comCount * this.happiness;
+        moneyIncrement += this.indCount * 5;
+        this.money += moneyIncrement/frameRate;
         return this.money;
     }
     spendMoney(price: number): number{

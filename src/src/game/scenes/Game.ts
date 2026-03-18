@@ -58,7 +58,9 @@ export class Game extends Scene
             "Energy: 0 / 0",
             "Production: 0",
             "Usage: 0",
-            "Net: 0"
+            "Net: 0", 
+            "Net: 0", 
+            "Net: 0", 
         ]);
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
             if(pointer.leftButtonDown()) {
@@ -95,7 +97,9 @@ export class Game extends Scene
             `Money: ${Math.floor(money)}`,
             `Production: ${this.all_buildings.total_production}`,
             `Usage: ${-1*this.all_buildings.total_usage}`,
-            `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`
+            `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`, 
+            `Sustainability: ${this.all_buildings.sustainability}`, 
+            `Happiness: ${this.all_buildings.happiness}`
         ];
     
         // Update the UI panel
