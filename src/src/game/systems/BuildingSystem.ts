@@ -1,6 +1,6 @@
 import { Building } from '../objects/Buildings/Building';
 type WorldMap = Record<string, Building>;
-export class EnergySystem{
+export class BuildingSystem{
     public stored_energy: number = 0;
     public max_storage: number = 0;
     public total_production: number = 0;
