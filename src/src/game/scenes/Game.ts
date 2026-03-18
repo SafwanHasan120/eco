@@ -21,7 +21,7 @@ export class Game extends Scene
                 name: "Solar Array",
                 width: 68,
                 height: 68,
-                cost: 1500,
+                cost: 25,
                 electricityGenerator: 55,
                 electricityUsage: -50, // Negative usage often indicates production
                 description: "A high-efficiency photovoltaic array that converts sunlight into clean energy."
@@ -68,9 +68,9 @@ export class Game extends Scene
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
             this.buildinginfo = this.default_building;
             this.buildinginfo.type = this.buildingtype;
-            this.all_buildings.addBuilding(new Building(this, snappedX, snappedY, this.buildinginfo, this.hud));
-            console.log(this.buildingtype);
-            this.add.existing(this.all_buildings.buildings[this.all_buildings.buildings.length-1]);
+            this.all_buildings.addBuilding(snappedX, snappedY, new Building(this, snappedX, snappedY, this.buildinginfo, this.hud));
+            this.add.existing(this.all_buildings.getBuilding(snappedX, snappedY));
+            this.all_buildings.spendMoney(this.all_buildings.getBuilding(snappedX, snappedY).stats.cost)
         })
         
         this.input.keyboard?.on('keydown', (event: KeyboardEvent) => {
@@ -90,11 +90,12 @@ export class Game extends Scene
 
     update() {
         // Prepare the new strings based on the EnergySystem state
+        var money = this.all_buildings.incrementMoney(60);
         const stats2 = [
-            `Energy: ${this.all_buildings.stored_energy} / ${this.all_buildings.max_storage}`,
+            `Money: ${Math.floor(money)}`,
             `Production: ${this.all_buildings.total_production}`,
-            `Usage: ${this.all_buildings.total_usage}`,
-            `Net: ${this.all_buildings.total_production - this.all_buildings.total_usage}`
+            `Usage: ${-1*this.all_buildings.total_usage}`,
+            `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`
         ];
     
         // Update the UI panel
