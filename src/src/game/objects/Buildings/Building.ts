@@ -7,21 +7,15 @@ export class Building extends Phaser.GameObjects.Container{
     private startX: number;
     private startY: number;
     private hud!: HUD;
+
     constructor(scene: Phaser.Scene, x: number, y: number, data: BuildingInfo, hud: HUD) {
         super(scene, x, y);
         this.stats = data;
         this.shape = scene.add.graphics();
         this.hud = hud;
 
-        if(this.stats.type === "industrial") {
-            this.shape.fillStyle(0xff0000, 1);
-        } else if(this.stats.type === "residential") {
-            this.shape.fillStyle(0x9d00ff, 1);
-        } else if(this.stats.type === "commercial") {
-            this.shape.fillStyle(0xfff000, 1);
-        }
-        //const color = parseInt(this.stats.texture, 16);
-        //this.shape.fillStyle(color, 1);
+        this.shape.fillStyle(this.stats.texture, 1);
+
         this.shape.lineStyle(2, 0xffffff, 1);
 
         this.startX = this.stats.width/2;
