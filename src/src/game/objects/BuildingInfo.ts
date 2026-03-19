@@ -10,7 +10,10 @@ export interface BuildingInfo {
     //materials: materialOptions;
     description: string;   
     storage?: number;
-    texture: number; 
+    texture: number;
+    happiness: number;
+    sustainability: number; 
+ 
 }
 export function createResidentialBuilding(iden: string,
     overrides: Partial<BuildingInfo> = {}
@@ -25,7 +28,9 @@ export function createResidentialBuilding(iden: string,
         electricityGenerator: 0,
         electricityUsage: -20, 
         description: "A residential building where people live and be happy.",
-        texture: 0x9d00ff 
+        texture: 0x9d00ff , 
+        happiness: 30, 
+        sustainability: 25,
     };
 }
 
@@ -42,7 +47,9 @@ export function createIndustrialBuilding(iden: string,
         electricityGenerator: 0,
         electricityUsage: -50,
         description: "An industrial building where goods are produced and processed.",
-        texture: 0xff0000
+        texture: 0xff0000, 
+        happiness: 20, 
+        sustainability: 5,
     };
 }
 
@@ -59,6 +66,8 @@ export function createCommercialBuilding(iden: string,
         electricityGenerator: 0,
         electricityUsage: -30,
         description: "A commercial building where businesses operate and provide services.",
-        texture: 0xfff000 
+        texture: 0xfff000, 
+        happiness: 50, 
+        sustainability: 30,
     };
 }

@@ -78,9 +78,10 @@ export class Game extends Scene
 
     update() {
         // Prepare the new strings based on the EnergySystem state
-        var money = this.all_buildings.incrementMoney(60);
+        this.all_buildings.update(60);
+        var money = this.all_buildings.money;
         const stats2 = [
-            `Money: ${Math.floor(money)}`,
+            `Money: ${(money)}`,
             `Production: ${this.all_buildings.total_production}`,
             `Usage: ${-1*this.all_buildings.total_usage}`,
             `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`, 

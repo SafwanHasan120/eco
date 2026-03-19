@@ -40,6 +40,21 @@ export class BuildingSystem{
         } else if(building.stats.type === "commercial") {
             this.comCount++;
         }
+        const [a, b] = key.split(',').map(Number);
+        for (let dx = -1; dx <= 1; dx++) {
+            for (let dy = -1; dy <= 1; dy++) {
+                if (dx === 0 && dy === 0) continue;
+                const neighborKey = this.getCoordKey(a + 68*dx, b + 68*dy);
+                const neighbor = this.worldMap[neighborKey];
+                if(neighbor){
+                    if (neighbor.stats.type !== "industrial") {
+                        neighbor.stats.happiness -= 1; 
+                        building.stats.happiness -=0.5;
+                    }
+                }
+            }
+        }
+
     }
 
     getBuilding(x: number, y: number): Building {
@@ -50,15 +65,21 @@ export class BuildingSystem{
             return this.worldMap[this.getCoordKey(x, y)];
         }
     }
-    incrementMoney(frameRate: number): number{
-        var moneyIncrement = (this.total_production + this.total_usage);
-        this.happiness = this.resCount + this.comCount/2 - this.indCount;
-        this.sustainability = this.resCount - this.comCount/2 - this.indCount;
-        moneyIncrement += this.resCount * this.sustainability;
-        moneyIncrement += this.comCount * this.happiness;
-        moneyIncrement += this.indCount * 5;
-        this.money += moneyIncrement/frameRate;
-        return this.money;
+    update(frameRate: number){
+        var tempSustainability = 0;
+        var tempHappiness = 0;
+        var tempMoney = 0;
+        for (const [location, building] of Object.entries(this.worldMap)){
+            console.log(Object.values(building.stats));
+            if (building){
+                tempHappiness += building.stats.happiness;
+                tempSustainability += building.stats.sustainability;
+                tempMoney += building.makeMoney();
+            }
+        }
+        this.money+= tempMoney/frameRate;
+        this.happiness = tempHappiness;
+        this.sustainability = tempSustainability;
     }
     spendMoney(price: number): number{
         this.money -= price;
