@@ -62,3 +62,35 @@ export function createCommercialBuilding(iden: string,
         texture: 0xfff000 
     };
 }
+export function createCoalPlant(iden: string,
+    overrides: Partial<BuildingInfo> = {}
+): BuildingInfo {
+    return {
+        id : iden,
+        type: "coalPlant",
+        name: "Coal Power Plant",
+        width: 68,
+        height: 68,
+        cost: 100,
+        electricityGenerator: 100,
+        electricityUsage: 0,
+        description: "A coal power plant that generates electricity by burning coal.",
+        texture: 0x333333 
+    };
+}
+export function createWindTurbine(iden: string,
+    overrides: Partial<BuildingInfo> = {}
+): BuildingInfo {
+    return {
+        id : iden,
+        type: "windTurbine",
+        name: "Wind Turbine",
+        width: 68,
+        height: 68,
+        cost: 150,
+        electricityGenerator: 150,
+        electricityUsage: 0,
+        description: "A wind turbine that generates electricity using wind energy.",
+        texture: 0x00ff00
+    };
+}
