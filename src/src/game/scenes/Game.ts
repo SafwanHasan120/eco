@@ -7,6 +7,8 @@ import { StatPanel } from '../UI/StatPanel';
 import { createResidentialBuilding } from '../objects/BuildingInfo';
 import { createIndustrialBuilding } from '../objects/BuildingInfo';
 import { createCommercialBuilding } from '../objects/BuildingInfo';
+import { createCoalPlant } from '../objects/BuildingInfo';
+import { createWindTurbine } from '../objects/BuildingInfo';
 
 const building_spacing: number = 68;
 export class Game extends Scene
@@ -71,6 +73,12 @@ export class Game extends Scene
                 this.buildinginfo = createIndustrialBuilding("industrial");
             } else if (event.key === '3') {
                 this.buildinginfo = createCommercialBuilding("commercial");
+            }
+            else if (event.key === '4') {
+                this.buildinginfo = createCoalPlant("coal");
+            }
+            else if (event.key === '5') {
+                this.buildinginfo = createWindTurbine("wind");
             }
         });
 
