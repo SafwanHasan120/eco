@@ -12,6 +12,7 @@ export class BuildingSystem{
     public indCount: number = 0;
     public sustainability: number = 0;
     public happiness: number = 0;
+    public population: number = 0;
     //public buildings: Building[];
     
     constructor(){{
@@ -37,6 +38,7 @@ export class BuildingSystem{
             this.indCount++;
         } else if(building.stats.type === "residential") {
             this.resCount++;
+            this.population += 500;
         } else if(building.stats.type === "commercial") {
             this.comCount++;
         }
@@ -80,6 +82,7 @@ export class BuildingSystem{
         this.money+= tempMoney/frameRate;
         this.happiness = tempHappiness;
         this.sustainability = tempSustainability;
+        this.population = (this.resCount * 1000 * this.happiness/100)/(1+Math.pow(Math.E, -.1*(this.population)));
     }
     spendMoney(price: number): number{
         this.money -= price;
