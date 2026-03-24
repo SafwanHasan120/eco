@@ -91,10 +91,10 @@ export class Game extends Scene
         const stats2 = [
             `Money: ${(money)}`,
             `Production: ${this.all_buildings.total_production}`,
-            `Usage: ${-1*this.all_buildings.total_usage}`,
+            `Type Selected: ${this.buildinginfo ? this.buildinginfo.type : "None"}`,
             `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`, 
             `Sustainability: ${this.all_buildings.sustainability}`, 
-            `Happiness: ${this.all_buildings.happiness}`
+            `Happiness: ${this.all_buildings.happiness}`,
         ];
     
         // Update the UI panel
