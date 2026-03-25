@@ -80,8 +80,9 @@ export class BuildingSystem{
             }
         }
         this.money+= tempMoney/frameRate;
-        this.happiness = tempHappiness;
-        this.sustainability = tempSustainability;
+        this.money+=(this.total_production - this.total_usage)/frameRate;
+        this.happiness = tempHappiness/Object.entries(this.worldMap).length;
+        this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
     const r = 0.5; 
     if (this.resCount > 0) {
         const growth = r * this.population * (1 - this.population / (this.resCount * 1000)); 
