@@ -82,7 +82,11 @@ export class BuildingSystem{
         this.money+= tempMoney/frameRate;
         this.happiness = tempHappiness;
         this.sustainability = tempSustainability;
-        this.population = (this.resCount * 1000 * this.happiness/100)/(1+Math.pow(Math.E, -.1*(this.population)));
+    const r = 0.5; 
+    if (this.resCount > 0) {
+        const growth = r * this.population * (1 - this.population / (this.resCount * 1000)); 
+        this.population += growth / frameRate;
+    }
     }
     spendMoney(price: number): number{
         this.money -= price;
