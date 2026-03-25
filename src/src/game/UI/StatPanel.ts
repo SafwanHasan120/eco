@@ -25,10 +25,19 @@ export class StatPanel{
     }
 
     public updateStats(newContent: string[]) {
-        newContent.forEach((text, index) => {
-            if (this.score_texts[index]) {
-                this.score_texts[index].setText(text    );
+        /*newContent.forEach((text, index) => {
+            //if (this.score_texts[index]) {
+            console.log(`Updating stat at index ${index}: ${text}`);
+            // Update the text of the existing text object
+            if (index < this.score_texts.length) {
+                this.score_texts[index].setText(text);
             }
+            //}
         });
+        */
+        for(let i = 0; i < newContent.length; i++){
+            this.score_texts[i].setText(newContent[i]);
+            console.log(`Updating stat at index ${i}: ${newContent[i]}`);
+        }
     }
 }

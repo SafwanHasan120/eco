@@ -81,10 +81,12 @@ export function createCoalPlant(iden: string,
         width: 68,
         height: 68,
         cost: 100,
-        electricityGenerator: 100,
+        electricityGenerator: 150,
         electricityUsage: 0,
         description: "A coal power plant that generates electricity by burning coal.",
-        texture: 0x333333 
+        texture: 0x333333,
+        happiness: 20, 
+        sustainability: -50,
     };
 }
 export function createWindTurbine(iden: string,
@@ -97,9 +99,11 @@ export function createWindTurbine(iden: string,
         width: 68,
         height: 68,
         cost: 150,
-        electricityGenerator: 150,
+        electricityGenerator: 75,
         electricityUsage: 0,
         description: "A wind turbine that generates electricity using wind energy.",
-        texture: 0x00ff00
+        texture: 0x00ff00,
+        happiness: 50, 
+        sustainability: 70,
     };
 }
