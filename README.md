@@ -1,12 +1,12 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/dzEljNHZ)
 
-# 🌱 EcoCity: The Sustainable City Building Game
+# EcoCity: The Sustainable City Building Game
 
 > A browser-based 2D city-building game that teaches players the real tradeoffs of green energy and resilient infrastructure design.
 
 ---
 
-## 👥 Team Members
+## Team Members
 
 - Safwan Hasan
 - Winston Zhou
@@ -15,7 +15,7 @@
 
 ---
 
-## 📖 Product Description
+## Product Description
 
 EcoCity is an educational city-building game where every decision has consequences. Players design a city by placing buildings across a grid, managing energy production, sustainability, and resident happiness — all while preparing for realistic natural disaster events.
 
@@ -25,7 +25,7 @@ By the end of a playthrough, users will understand the real-world tradeoffs of g
 
 ---
 
-## 🎯 Target User
+## Target User
 
 **Primary:** Homeowners and voters who want to understand sustainable city development through an engaging, low-barrier experience — no prior gaming experience required.
 
@@ -33,7 +33,7 @@ By the end of a playthrough, users will understand the real-world tradeoffs of g
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -46,7 +46,7 @@ By the end of a playthrough, users will understand the real-world tradeoffs of g
 
 ---
 
-## 🚀 How to Run the Project
+## How to Run the Project
 
 ### Prerequisites
 
@@ -79,13 +79,13 @@ Open the terminal and run the commands below:
 
 ---
 
-## 🏃 Current Sprint Goal
+## Current Sprint Goal
 
-> **Be able to run the project using Phaser and place buildings on the grid, with click-to-view detail panels showing each building's energy use, cost, and sustainability impact — all without build errors, runtime errors, or major bugs.**
+> **By the end of Sprint 2, a user will be able to: Place multiple types of buildings, and see their impact on the city's overall happiness, environmental impact, and energy stability.**
 
 ---
 
-## 📋 Definition of Done
+## Definition of Done
 
 Work is only considered complete when it:
 - Runs without errors
