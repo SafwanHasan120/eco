@@ -49,7 +49,7 @@ export class BuildingSystem{
                 const neighborKey = this.getCoordKey(a + 68*dx, b + 68*dy);
                 const neighbor = this.worldMap[neighborKey];
                 if(neighbor){
-                    if (neighbor.stats.type !== "industrial") {
+                    if (neighbor.stats.type == "industrial") {
                         neighbor.stats.happiness -= 1; 
                         building.stats.happiness -=0.5;
                     }
