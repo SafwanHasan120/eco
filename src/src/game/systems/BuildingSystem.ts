@@ -6,7 +6,7 @@ export class BuildingSystem{
     public total_production: number = 0;
     public total_usage: number = 0;
     private worldMap: WorldMap = {};
-    public money: number = 0;
+    public money: number = 1000;
     public resCount: number = 0;
     public comCount: number = 0;
     public indCount: number = 0;
@@ -83,6 +83,9 @@ export class BuildingSystem{
         this.money+=(this.total_production + this.total_usage)/frameRate;
         this.happiness = tempHappiness/Object.entries(this.worldMap).length;
         this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
+        if(this.money < 0){
+            this.money -= 1;
+        }
     const r = 0.5; 
     if (this.resCount > 0) {
         const growth = r * this.population * (1 - this.population / (this.resCount * 1000)); 
