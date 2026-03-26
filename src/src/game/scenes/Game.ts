@@ -9,6 +9,7 @@ import { createIndustrialBuilding } from '../objects/BuildingInfo';
 import { createCommercialBuilding } from '../objects/BuildingInfo';
 import { createCoalPlant } from '../objects/BuildingInfo';
 import { createWindTurbine } from '../objects/BuildingInfo';
+import { Engine } from 'matter';
 
 const building_spacing: number = 68;
 export class Game extends Scene
@@ -54,7 +55,8 @@ export class Game extends Scene
             "Net: 0", 
             "Net: 0", 
             "Net: 0", 
-            "Type Selected: None"
+            "Type Selected: None",
+            "fps : 0"
         ]);
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
             if(pointer.leftButtonDown()) {
@@ -87,16 +89,17 @@ export class Game extends Scene
 
     update() {
         // Prepare the new strings based on the EnergySystem state
-        this.all_buildings.update(60);
+        this.all_buildings.update(this.game.loop.actualFps);
         var money = this.all_buildings.money;
         const stats2 = [
-            `Money: ${(money)}`,
+            `Money: ${(Math.floor(money))}`,
             `Production: ${this.all_buildings.total_production}`,
             `Population: ${this.all_buildings.population.toFixed(0)}`,
             `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`, 
-            `Sustainability: ${this.all_buildings.sustainability}`, 
-            `Happiness: ${this.all_buildings.happiness}`,
+            `sustainability: ${Number.isNaN(this.all_buildings.sustainability) ? 0 : Math.floor(this.all_buildings.sustainability ?? 0)}`,   
+            `Happiness: ${Number.isNaN(this.all_buildings.happiness) ? 0 : Math.floor(this.all_buildings.happiness ?? 0)}`,   
             `Type Selected: ${this.buildinginfo ? this.buildinginfo.type : "None"}`,
+            `FPS: ${Math.floor(this.game.loop.actualFps)}`,
         ];
     
         // Update the UI panel

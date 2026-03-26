@@ -80,7 +80,7 @@ export class BuildingSystem{
             }
         }
         this.money+= tempMoney/frameRate;
-        this.money+=(this.total_production - this.total_usage)/frameRate;
+        this.money+=(this.total_production + this.total_usage)/frameRate;
         this.happiness = tempHappiness/Object.entries(this.worldMap).length;
         this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
     const r = 0.5; 
