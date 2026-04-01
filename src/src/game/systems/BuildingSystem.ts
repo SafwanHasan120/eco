@@ -73,7 +73,6 @@ export class BuildingSystem{
         var tempHappiness = 0;
         var tempMoney = 0;
         for (const [location, building] of Object.entries(this.worldMap)){
-            console.log(Object.values(building.stats));
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;

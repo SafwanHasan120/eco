@@ -1,11 +1,14 @@
 import { Scene, GameObjects } from 'phaser';
+import { Game } from './Game.ts';
 
 export class MainMenu extends Scene
 {
     background: GameObjects.Image;
     logo: GameObjects.Image;
     title: GameObjects.Text;
-
+    startButton: GameObjects.Text;
+    scoreButton: GameObjects.Text;
+    tutorialButton: GameObjects.Text;
     constructor ()
     {
         super('MainMenu');
@@ -15,18 +18,64 @@ export class MainMenu extends Scene
     {
         this.background = this.add.image(512, 384, 'background');
 
-        this.logo = this.add.image(512, 300, 'logo');
-
-        this.title = this.add.text(512, 460, 'Main Menu', {
-            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+        this.title = this.add.text(512, 100, 'ECO-CITY', {
+            fontFamily: 'Arial Black', fontSize: 60, color: '#ffffff',
             stroke: '#000000', strokeThickness: 8,
             align: 'center'
         }).setOrigin(0.5);
+        this.startButton = this.add.text(512, 540, 'Start Game', {
+            fontFamily: 'Arial', fontSize: 24, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 4,
+            align: 'center'
+        }).setOrigin(0.5).setInteractive({ cursor: "pointer" });
+        this.scoreButton = this.add.text(512, 600, 'High Scores', {
+            fontFamily: 'Arial', fontSize: 24, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 4, 
+            align: 'center'
+        }).setOrigin(0.5).setInteractive({ cursor: "pointer" });
+        this.tutorialButton = this.add.text(512, 660, 'Tutorial', {
+            fontFamily: 'Arial', fontSize: 24, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 4, 
+            align: 'center'
+        }).setOrigin(0.5).setInteractive({ cursor: "pointer" });
 
-        this.input.once('pointerdown', () => {
 
+        this.startButton.on('pointerdown', () => {
             this.scene.start('Game');
-
         });
+
+        this.startButton.on('pointerover', () => {
+            this.startButton.setStyle({ fill: '#ff0' });
+        })
+
+        this.startButton.on('pointerout', () => {
+            this.startButton.setStyle({ fill: '#fff' });
+        });
+
+        this.tutorialButton.on('pointerdown', () => {
+            const gameScene = this.scene.get('Game') as Game;
+            gameScene.tutorialState = true;
+            this.scene.start('Game');
+        });
+
+        this.tutorialButton.on('pointerover', () => {
+            this.tutorialButton.setStyle({ fill: '#ff0' });
+        })
+         
+        this.tutorialButton.on('pointerout', () => {
+            this.tutorialButton.setStyle({ fill: '#fff' });
+        });
+        this.scoreButton.on('pointerdown', () => {
+            this.scene.start('Leaderboard');
+        });
+
+        this.scoreButton.on('pointerover', () => {
+            this.scoreButton.setStyle({ fill: '#ff0' });
+        });
+        this.scoreButton.on('pointerout', () => {
+            this.scoreButton.setStyle({ fill: '#fff' });
+        });
+
+
     }
 }

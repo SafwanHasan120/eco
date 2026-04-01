@@ -22,6 +22,7 @@ export class Game extends Scene
     stats!: StatPanel;
     buildinginfo: BuildingInfo;
     private hud!: HUD;
+    public tutorialState: boolean = false;
 
     constructor ()
     {
@@ -36,6 +37,9 @@ export class Game extends Scene
     create ()
     {
         this.events.on('DEBT_LIMIT_REACHED', this.handleGameOver, this);
+        if(this.tutorialState){
+            console.log("Tutorial Started");
+        }
         console.log("Scene Create Started");
         this.input.mouse?.disableContextMenu();
         this.camera = this.cameras.main;
