@@ -1,6 +1,7 @@
 import { Building } from '../objects/Buildings/Building';
 type WorldMap = Record<string, Building>;
 export class BuildingSystem{
+    private scene: Phaser.Scene;
     public stored_energy: number = 0;
     public max_storage: number = 0;
     public total_production: number = 0;
@@ -13,10 +14,11 @@ export class BuildingSystem{
     public sustainability: number = 0;
     public happiness: number = 0;
     public population: number = 0;
+    public debtTimer: number = 0;
     //public buildings: Building[];
     
-    constructor(){{
-            //this.buildings = [];
+    constructor(scene: Phaser.Scene){{
+            this.scene = scene;
         };
     }
 
@@ -56,7 +58,6 @@ export class BuildingSystem{
                 }
             }
         }
-
     }
 
     getBuilding(x: number, y: number): Building {
@@ -84,12 +85,19 @@ export class BuildingSystem{
         this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
         if(this.money < 0){
             this.money -= 1;
+            this.debtTimer += 1/frameRate;
+            if(this.debtTimer > 10){
+                this.scene.events.emit('DEBT_LIMIT_REACHED');
+            }
+        }
+        else{
+            this.debtTimer = 0;
         }
     const r = 0.5; 
     if (this.resCount > 0) {
         const growth = r * this.population * (1 - this.population / (this.resCount * 1000)); 
         this.population += growth / frameRate;
-    }
+        }
     }
     spendMoney(price: number): number{
         this.money -= price;

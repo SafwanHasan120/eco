@@ -31,11 +31,12 @@ export class Game extends Scene
         
     }
     init(){
-        this.all_buildings = new BuildingSystem();
+        this.all_buildings = new BuildingSystem(this);
     }
 
     create ()
     {
+        this.events.on('DEBT_LIMIT_REACHED', this.handleGameOver, this);
         if(this.tutorialState){
             console.log("Tutorial Started");
         }
@@ -88,7 +89,6 @@ export class Game extends Scene
                 this.buildinginfo = createWindTurbine("wind");
             }
         });
-
     }
 
     update() {
@@ -109,5 +109,7 @@ export class Game extends Scene
         // Update the UI panel
         this.stats.updateStats(stats2);
     }
-
+    handleGameOver(){
+        this.scene.start('GameOver');
+    }
 }
