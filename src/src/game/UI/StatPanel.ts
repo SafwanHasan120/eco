@@ -37,7 +37,6 @@ export class StatPanel{
         */
         for(let i = 0; i < newContent.length; i++){
             this.score_texts[i].setText(newContent[i]);
-            console.log(`Updating stat at index ${i}: ${newContent[i]}`);
         }
     }
 }
