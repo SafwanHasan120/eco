@@ -81,7 +81,8 @@ Open the terminal and run the commands below:
 
 ## Current Sprint Goal
 
-> **By the end of Sprint 2, a user will be able to: Place multiple types of buildings, and see their impact on the city's overall happiness, environmental impact, and energy stability.**
+> **By the end of Sprint 3, the user will be able to see how good they are doing in the game, win
+or lose the game, and demolish buildings**
 
 ---
 
