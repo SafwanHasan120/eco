@@ -1,7 +1,6 @@
 import { Building } from '../objects/Buildings/Building';
 type WorldMap = Record<string, Building>;
 export class BuildingSystem{
-    private scene: Phaser.Scene;
     public stored_energy: number = 0;
     public max_storage: number = 0;
     public total_production: number = 0;
@@ -14,11 +13,10 @@ export class BuildingSystem{
     public sustainability: number = 0;
     public happiness: number = 0;
     public population: number = 0;
-    public debtTimer: number = 0;
     //public buildings: Building[];
     
-    constructor(scene: Phaser.Scene){{
-            this.scene = scene;
+    constructor(){{
+            //this.buildings = [];
         };
     }
 
@@ -58,7 +56,32 @@ export class BuildingSystem{
                 }
             }
         }
+
     }
+
+    demolishBuilding(x: number, y: number): void {
+        const key = this.getCoordKey(x, y);
+        const building = this.worldMap[key];
+        if (!building) {
+            console.warn(`No building found at ${x}, ${y} to demolish.`);
+            return;
+        }
+        this.total_usage -= building.stats.electricityUsage;
+        this.total_production -= building.stats.electricityGenerator;
+        if (building.stats.type === "industrial") {
+            this.indCount--;
+        } else if (building.stats.type === "residential") {
+            this.resCount--;
+            this.population -= 500; 
+        } else if (building.stats.type === "commercial") {
+            this.comCount--;
+        }
+        building.destroy();
+
+        delete this.worldMap[key];
+
+        console.log(`Building at ${x}, ${y} has been removed.`);
+        }
 
     getBuilding(x: number, y: number): Building {
         if (this.worldMap[this.getCoordKey(x, y)] != undefined){
@@ -73,6 +96,7 @@ export class BuildingSystem{
         var tempHappiness = 0;
         var tempMoney = 0;
         for (const [location, building] of Object.entries(this.worldMap)){
+            console.log(Object.values(building.stats));
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;
@@ -85,19 +109,12 @@ export class BuildingSystem{
         this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
         if(this.money < 0){
             this.money -= 1;
-            this.debtTimer += 1/frameRate;
-            if(this.debtTimer > 10){
-                this.scene.events.emit('DEBT_LIMIT_REACHED');
-            }
-        }
-        else{
-            this.debtTimer = 0;
         }
     const r = 0.5; 
     if (this.resCount > 0) {
         const growth = r * this.population * (1 - this.population / (this.resCount * 1000)); 
         this.population += growth / frameRate;
-        }
+    }
     }
     spendMoney(price: number): number{
         this.money -= price;

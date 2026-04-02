@@ -31,11 +31,14 @@ export class Game extends Scene
         
     }
     init(){
-        this.all_buildings = new BuildingSystem(this);
+        this.all_buildings = new BuildingSystem();
     }
 
     create ()
-    {
+    { 
+        this.events.on('demolishBuilding', (x: number, y: number) => {
+            this.handleBuildingDemolish(x, y);
+        }, this);
         this.events.on('DEBT_LIMIT_REACHED', this.handleGameOver, this);
         if(this.tutorialState){
             console.log("Tutorial Started");
@@ -108,8 +111,13 @@ export class Game extends Scene
     
         // Update the UI panel
         this.stats.updateStats(stats2);
-    }
+    }   
+
     handleGameOver(){
         this.scene.start('GameOver');
+    }
+
+    handleBuildingDemolish (x: number, y: number){
+        this.all_buildings.demolishBuilding(x, y);
     }
 }

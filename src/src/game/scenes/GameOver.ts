@@ -15,7 +15,7 @@ export class GameOver extends Scene
     {
         this.camera = this.cameras.main
         this.camera.setBackgroundColor(0xff0000);
-
+        
         this.background = this.add.image(512, 384, 'background');
         this.background.setAlpha(0.5);
 
@@ -26,7 +26,7 @@ export class GameOver extends Scene
         });
         this.gameover_text.setOrigin(0.5);
 
-        this.input.once('pointerdown', () => {
+        this.input.once('pointerover', () => {
 
             this.scene.start('MainMenu');
 
