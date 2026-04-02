@@ -10,6 +10,7 @@ import { createCommercialBuilding } from '../objects/BuildingInfo';
 import { createCoalPlant } from '../objects/BuildingInfo';
 import { createWindTurbine } from '../objects/BuildingInfo';
 import { Engine } from 'matter';
+import { events } from '../../events';
 
 const building_spacing: number = 68;
 export class Game extends Scene
@@ -23,12 +24,20 @@ export class Game extends Scene
     buildinginfo: BuildingInfo;
     private hud!: HUD;
     public tutorialState: boolean = false;
+    private tutorialText: string[] = ["Welcome to our click through tutorial! Hit next to continue", "You can select different types of buildings to place!", 
+        "Hit 2 on your keyboard to select an industrial building, which produces energy but makes your citizens unhappy.",
+        "Now, right click anywhere on the screen to place the building!", 
+        "Now place a coal plant by hitting 4 and placing it. Coal plants produce a lot of energy but are very bad for the environment and happiness.",
+        "Notice how your money is now going up. This is because you now have energy production",
+        "Lets get some people into this city. Place a residential building (Hit 1 on your keyboard).",
+        "Congrats! You now have people living in your city, but your sustainability low is pretty low. Try placing some wind turbines (5 on your keyboard).",
+        "Now, you have to survive for 10 minutes without going bankrupt. Make sure to keep your people happy and your city sustainable!"
+    ]
+    private tutorialIndex: number = 0;
 
     constructor ()
     {
-        
         super('Game');
-        
     }
     init(){
         this.all_buildings = new BuildingSystem(this);
@@ -63,6 +72,19 @@ export class Game extends Scene
             "Type Selected: None",
             "fps : 0"
         ]);
+
+        if(this.tutorialState){
+            this.hud.popups.show(this.tutorialText[this.tutorialIndex]);
+        }
+
+        events.on('TUTORIAL_NEXT', this.handleTutorialNext, this);
+
+
+
+
+
+
+
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
             if(pointer.leftButtonDown()) {
                 return
@@ -91,8 +113,20 @@ export class Game extends Scene
         });
     }
 
+    handleTutorialNext() {
+        if (!this.tutorialState) return;
+        if(this.tutorialIndex >= this.tutorialText.length - 1) {
+            this.tutorialState = false;
+            return;
+        }
+        this.tutorialIndex++;
+        this.hud.popups.show(this.tutorialText[this.tutorialIndex]);
+    }
     update() {
         // Prepare the new strings based on the EnergySystem state
+       
+
+
         this.all_buildings.update(this.game.loop.actualFps);
         var money = this.all_buildings.money;
         const stats2 = [

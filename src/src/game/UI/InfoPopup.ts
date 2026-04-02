@@ -1,10 +1,35 @@
 import Phaser from "phaser";
+import { events } from "../../events";
 
 export class InfoPopup extends Phaser.GameObjects.Container{
 
     constructor(scene : Phaser.Scene, data : any){
         super(scene, scene.scale.width / 2, scene.scale.height / 2);
-        const bg = scene.add.rectangle(0, 0, 600, 400, 0x536878).setOrigin(0.5);
+        if(typeof data === "string"){
+            const bg = scene.add.rectangle(250, 0, 400, 200, 0x536878).setOrigin(0.5);
+            const text = scene.add.text(70, -80, data).setWordWrapWidth(360).setAlign('left-align').setFontSize(20).setOrigin(0, 0);
+            const next = scene.add.text(390, 60, "Next").setOrigin(0.5).setInteractive({ cursor: "pointer" });
+            next.setStyle({
+                fontFamily: 'Arial Black',
+                fontSize: 20,
+                color: '#00ff00',
+                stroke: '#000000',
+                strokeThickness: 4,
+                align: 'left'
+            });
+
+            next.on('pointerdown', () => {
+                events.emit('TUTORIAL_NEXT');
+                this.destroy();
+                
+            });
+
+            this.add([bg, text, next]);
+            this.setScrollFactor(0);
+        }
+        else{
+            console.log("Data is BuildingInfo");
+            const bg = scene.add.rectangle(0, 0, 600, 400, 0x536878).setOrigin(0.5);
 
 
         const id = scene.add.text(-280, -160, "ID: " + data.id || "No data").setAlign('left');
@@ -32,6 +57,8 @@ export class InfoPopup extends Phaser.GameObjects.Container{
 
         this.add([bg, id, name, cost, electricityGenerator, electricityUsage, description, storage, close]);
         this.setScrollFactor(0);
+        }
+        
         scene.add.existing(this);
     
     }
