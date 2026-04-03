@@ -40,7 +40,7 @@ export class BuildingSystem{
             this.indCount++;
         } else if(building.stats.type === "residential") {
             this.resCount++;
-            this.population += 500;
+            this.population += 10;
         } else if(building.stats.type === "commercial") {
             this.comCount++;
         }
@@ -69,6 +69,7 @@ export class BuildingSystem{
         }
     }
     update(frameRate: number){
+        if (Object.keys(this.worldMap).length === 0) return;
         var tempSustainability = 0;
         var tempHappiness = 0;
         var tempMoney = 0;
@@ -76,15 +77,17 @@ export class BuildingSystem{
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;
-                tempMoney += building.makeMoney();
+                console.log(this.sustainability, this.happiness, building.stats.sustainability);
+                tempMoney += building.makeMoney(this.sustainability, this.happiness);
             }
         }
         this.money+= tempMoney/frameRate;
+        this.money += this.population/(100*frameRate);
         this.money+=(this.total_production + this.total_usage)/frameRate;
         this.happiness = tempHappiness/Object.entries(this.worldMap).length;
         this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
         if(this.money < 0){
-            this.money -= 1;
+            this.money -= 0.2;
             this.debtTimer += 1/frameRate;
             if(this.debtTimer > 10){
                 this.scene.events.emit('DEBT_LIMIT_REACHED');
@@ -93,9 +96,14 @@ export class BuildingSystem{
         else{
             this.debtTimer = 0;
         }
-    const r = 0.5; 
+    //sets growth rate based on sustainability and happiness, limits excessive negative growth rates    
+    var r = (this.sustainability + this.happiness * 2)/300; 
+    console.log(r);
+    if (r < 0){
+        r *= 0.2;
+    }
     if (this.resCount > 0) {
-        const growth = r * this.population * (1 - this.population / (this.resCount * 1000)); 
+        const growth = r* 100 * (1 - this.population / (this.resCount * 1000)); 
         this.population += growth / frameRate;
         }
     }

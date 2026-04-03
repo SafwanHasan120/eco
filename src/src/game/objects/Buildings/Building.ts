@@ -36,13 +36,13 @@ export class Building extends Phaser.GameObjects.Container{
             hud.popups.show(this.stats);
         });
     }
-    makeMoney() : number{
+    makeMoney(sustainability: number, happiness: number) : number{
         if(this.stats.type === "industrial") {
-            return 5;
+            return 100;
         } else if(this.stats.type === "residential") {
-            return this.stats.sustainability;
+            return (this.stats.sustainability + sustainability)/2;
         } else if(this.stats.type === "commercial") {
-            return this.stats.happiness;
+            return (this.stats.happiness + happiness)/2;
         }
         return 1;   
     }
