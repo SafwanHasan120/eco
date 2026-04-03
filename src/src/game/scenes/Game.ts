@@ -9,8 +9,8 @@ import { createIndustrialBuilding } from '../objects/BuildingInfo';
 import { createCommercialBuilding } from '../objects/BuildingInfo';
 import { createCoalPlant } from '../objects/BuildingInfo';
 import { createWindTurbine } from '../objects/BuildingInfo';
-import { Engine } from 'matter';
 import { events } from '../../events';
+import { events2 } from '../../events';
 
 const building_spacing: number = 68;
 export class Game extends Scene
@@ -75,7 +75,8 @@ export class Game extends Scene
 
         if(this.tutorialState){
             this.hud.popups.show(this.tutorialText[this.tutorialIndex]);
-        }
+               
+           }
 
         events.on('TUTORIAL_NEXT', this.handleTutorialNext, this);
 
@@ -125,7 +126,7 @@ export class Game extends Scene
     update() {
         // Prepare the new strings based on the EnergySystem state
        
-
+        this.tutorialMove();
 
         this.all_buildings.update(this.game.loop.actualFps);
         var money = this.all_buildings.money;
@@ -146,4 +147,66 @@ export class Game extends Scene
     handleGameOver(){
         this.scene.start('GameOver');
     }
+    tutorialMove(){
+        if(this.tutorialIndex == 0) {
+            console.log("Tutorial Move 0");  
+            events2.emit('NEXT_BUTTON');
+            
+        }
+        if(this.tutorialIndex == 1) {
+            events2.emit('NEXT_BUTTON');
+            
+        }
+        if(this.tutorialIndex == 2) {
+            if(this.buildinginfo && this.buildinginfo.type == "industrial") {
+                events2.emit('NEXT_BUTTON');
+                
+            }
+            
+        }
+        if(this.tutorialIndex == 3) {
+            if(this.all_buildings.indCount > 0) {
+                events2.emit('NEXT_BUTTON');
+                
+            }            
+        }
+        if(this.tutorialIndex == 4) {
+            if(this.buildinginfo && this.buildinginfo.type == "coal") {
+                events2.emit('NEXT_BUTTON');
+                
+            }
+            
+        }
+        if(this.tutorialIndex == 5) {
+            if(this.all_buildings.money > 0) {
+                events2.emit('NEXT_BUTTON');
+                
+            }
+            
+        }
+        if(this.tutorialIndex == 6) {
+            if(this.all_buildings.resCount > 0) {
+                events2.emit('NEXT_BUTTON');
+                
+            }
+            
+        }
+        if(this.tutorialIndex == 7) {
+            if(this.all_buildings.sustainability > 0) {
+                events2.emit('NEXT_BUTTON');
+                
+            }
+            
+        }
+        if(this.tutorialIndex == 8) {
+            if(this.all_buildings.money > 0 && this.all_buildings.sustainability > 0 && this.all_buildings.happiness > 0) {
+                events2.emit('NEXT_BUTTON');
+                
+            }
+            
+        }
+        
+    }
+
+
 }
