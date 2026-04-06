@@ -98,12 +98,31 @@ export function createWindTurbine(iden: string,
         name: "Wind Turbine",
         width: 68,
         height: 68,
-        cost: 550,
+        cost: 850,
         electricityGenerator: 5,
         electricityUsage: 0,
         description: "A wind turbine that generates electricity using wind energy.",
         texture: 0x00ff00,
         happiness: 15, 
-        sustainability: 40,
+        sustainability: 95,
+    };
+}
+
+export function createPark(iden: string,
+    overrides: Partial<BuildingInfo> = {}
+): BuildingInfo {
+        return {
+            id : iden,
+            type: "park",
+            name: "Local Park",
+            width: 68,
+            height: 68,
+            cost: 2000,
+            electricityGenerator: 0,
+            electricityUsage: -150,
+            description: "A park where people can play a variety of sports and excercise",
+            texture: 0x00ff00,
+            happiness: 125, 
+            sustainability: 85,
     };
 }

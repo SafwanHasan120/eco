@@ -9,6 +9,7 @@ import { createIndustrialBuilding } from '../objects/BuildingInfo';
 import { createCommercialBuilding } from '../objects/BuildingInfo';
 import { createCoalPlant } from '../objects/BuildingInfo';
 import { createWindTurbine } from '../objects/BuildingInfo';
+import { createPark } from '../objects/BuildingInfo';
 import { events } from '../../events';
 import { events2 } from '../../events';
 
@@ -22,6 +23,8 @@ export class Game extends Scene
     all_buildings: BuildingSystem;
     stats!: StatPanel;
     buildinginfo: BuildingInfo;
+    gameTimer: number = 0;
+    money: number = 0;
     private hud!: HUD;
     public tutorialState: boolean = false;
     private tutorialText: string[] = ["Welcome to our click through tutorial! Hit next to continue", "You can select different types of buildings to place!", 
@@ -117,6 +120,9 @@ events2.emit = function (event: string, ...args: any[]) {
             else if (event.key === '5') {
                 this.buildinginfo = createWindTurbine("wind");
             }
+            else if (event.key === '6') {
+                this.buildinginfo = createPark("Park");
+            }
         });
     }
 
@@ -133,14 +139,15 @@ events2.emit = function (event: string, ...args: any[]) {
         // Prepare the new strings based on the EnergySystem state
        
         this.tutorialMove();
-
+        this.gameTimer += 1/this.game.loop.actualFps;
         this.all_buildings.update(this.game.loop.actualFps);
-        var money = this.all_buildings.money;
+        var lastMoney = this.money;
+        this.money = this.all_buildings.money;
         const stats2 = [
-            `Money: ${(Math.floor(money))}`,
-            `Production: ${this.all_buildings.total_production}`,
+            `Money: ${(Math.floor(this.money))}`,
+            `Production: ${this.all_buildings.total_production + this.all_buildings.total_usage}`,
             `Population: ${this.all_buildings.population.toFixed(0)}`,
-            `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`, 
+            `Net: ${Math.floor(this.game.loop.actualFps*(this.money - lastMoney))}`, 
             `sustainability: ${Number.isNaN(this.all_buildings.sustainability) ? 0 : Math.floor(this.all_buildings.sustainability ?? 0)}`,   
             `Happiness: ${Number.isNaN(this.all_buildings.happiness) ? 0 : Math.floor(this.all_buildings.happiness ?? 0)}`,   
             `Type Selected: ${this.buildinginfo ? this.buildinginfo.type : "None"}`,
@@ -149,6 +156,9 @@ events2.emit = function (event: string, ...args: any[]) {
     
         // Update the UI panel
         this.stats.updateStats(stats2);
+        if(this.gameTimer > 300){
+            this.scene.start('GameOver');
+        }
     }
     handleGameOver(){
         this.scene.start('GameOver');
