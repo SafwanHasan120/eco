@@ -40,7 +40,7 @@ export class InfoPopup extends Phaser.GameObjects.Container{
         dBtnBg.on('pointerout', () => dBtnBg.setFillStyle(0xaa0000));
 
         dBtnBg.on('pointerdown', () => {
-            scene.events.emit('demolishBuilding', this.x, this.y); 
+            scene.events.emit('demolishBuilding', data.x, data.y); 
             this.destroy(); 
         });
 
