@@ -9,7 +9,9 @@ import { createIndustrialBuilding } from '../objects/BuildingInfo';
 import { createCommercialBuilding } from '../objects/BuildingInfo';
 import { createCoalPlant } from '../objects/BuildingInfo';
 import { createWindTurbine } from '../objects/BuildingInfo';
+import { createPark } from '../objects/BuildingInfo';
 import { Engine } from 'matter';
+import { events } from '../../events';
 
 const building_spacing: number = 68;
 export class Game extends Scene
@@ -21,14 +23,24 @@ export class Game extends Scene
     all_buildings: BuildingSystem;
     stats!: StatPanel;
     buildinginfo: BuildingInfo;
+    gameTimer: number = 0;
+    money: number = 0;
     private hud!: HUD;
     public tutorialState: boolean = false;
+    private tutorialText: string[] = ["Welcome to our click through tutorial! Hit next to continue", "You can select different types of buildings to place!", 
+        "Hit 2 on your keyboard to select an industrial building, which produces energy but makes your citizens unhappy.",
+        "Now, right click anywhere on the screen to place the building!", 
+        "Now place a coal plant by hitting 4 and placing it. Coal plants produce a lot of energy but are very bad for the environment and happiness.",
+        "Notice how your money is now going up. This is because you now have energy production",
+        "Lets get some people into this city. Place a residential building (Hit 1 on your keyboard).",
+        "Congrats! You now have people living in your city, but your sustainability low is pretty low. Try placing some wind turbines (5 on your keyboard).",
+        "Now, you have to survive for 10 minutes without going bankrupt. Make sure to keep your people happy and your city sustainable!"
+    ]
+    private tutorialIndex: number = 0;
 
     constructor ()
     {
-        
         super('Game');
-        
     }
     init(){
         this.all_buildings = new BuildingSystem();
@@ -66,6 +78,19 @@ export class Game extends Scene
             "Type Selected: None",
             "fps : 0"
         ]);
+
+        if(this.tutorialState){
+            this.hud.popups.show(this.tutorialText[this.tutorialIndex]);
+        }
+
+        events.on('TUTORIAL_NEXT', this.handleTutorialNext, this);
+
+
+
+
+
+
+
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
             if(pointer.leftButtonDown()) {
                 return
@@ -91,18 +116,34 @@ export class Game extends Scene
             else if (event.key === '5') {
                 this.buildinginfo = createWindTurbine("wind");
             }
+            else if (event.key === '6') {
+                this.buildinginfo = createPark("Park");
+            }
         });
     }
 
+    handleTutorialNext() {
+        if (!this.tutorialState) return;
+        if(this.tutorialIndex >= this.tutorialText.length - 1) {
+            this.tutorialState = false;
+            return;
+        }
+        this.tutorialIndex++;
+        this.hud.popups.show(this.tutorialText[this.tutorialIndex]);
+    }
     update() {
         // Prepare the new strings based on the EnergySystem state
+       
+
+        this.gameTimer += 1/this.game.loop.actualFps;
         this.all_buildings.update(this.game.loop.actualFps);
-        var money = this.all_buildings.money;
+        var lastMoney = this.money;
+        this.money = this.all_buildings.money;
         const stats2 = [
-            `Money: ${(Math.floor(money))}`,
-            `Production: ${this.all_buildings.total_production}`,
+            `Money: ${(Math.floor(this.money))}`,
+            `Production: ${this.all_buildings.total_production + this.all_buildings.total_usage}`,
             `Population: ${this.all_buildings.population.toFixed(0)}`,
-            `Net: ${this.all_buildings.total_production + this.all_buildings.total_usage}`, 
+            `Net: ${Math.floor(this.game.loop.actualFps*(this.money - lastMoney))}`, 
             `sustainability: ${Number.isNaN(this.all_buildings.sustainability) ? 0 : Math.floor(this.all_buildings.sustainability ?? 0)}`,   
             `Happiness: ${Number.isNaN(this.all_buildings.happiness) ? 0 : Math.floor(this.all_buildings.happiness ?? 0)}`,   
             `Type Selected: ${this.buildinginfo ? this.buildinginfo.type : "None"}`,
@@ -111,8 +152,10 @@ export class Game extends Scene
     
         // Update the UI panel
         this.stats.updateStats(stats2);
-    }   
-
+        if(this.gameTimer > 300){
+            this.scene.start('GameOver');
+        }
+    }
     handleGameOver(){
         this.scene.start('GameOver');
     }

@@ -13,6 +13,8 @@ export class BuildingSystem{
     public sustainability: number = 0;
     public happiness: number = 0;
     public population: number = 0;
+    public debtTimer: number = 0;
+    public gameTimer: number = 0;
     //public buildings: Building[];
     
     constructor(){{
@@ -38,7 +40,7 @@ export class BuildingSystem{
             this.indCount++;
         } else if(building.stats.type === "residential") {
             this.resCount++;
-            this.population += 500;
+            this.population += 10;
         } else if(building.stats.type === "commercial") {
             this.comCount++;
         }
@@ -49,9 +51,21 @@ export class BuildingSystem{
                 const neighborKey = this.getCoordKey(a + 68*dx, b + 68*dy);
                 const neighbor = this.worldMap[neighborKey];
                 if(neighbor){
-                    if (neighbor.stats.type == "industrial") {
-                        neighbor.stats.happiness -= 1; 
-                        building.stats.happiness -=0.5;
+                    if (building.stats.type!= "industrial" && (neighbor.stats.type == "industrial") || neighbor.stats.type == "coalPlant") {
+                        neighbor.stats.happiness -= 5; 
+                        building.stats.happiness -= 5;
+                    }
+                    if (neighbor.stats.type!= "industrial" && (building.stats.type == "industrial") || building.stats.type == "coalPlant") {
+                        neighbor.stats.happiness -= 5; 
+                        building.stats.happiness -= 5;
+                    }
+                    if (neighbor.stats.type!= "park" && (building.stats.type == "residential") || building.stats.type == "commercial") {
+                        neighbor.stats.happiness += 5; 
+                        building.stats.happiness += 5;
+                    }
+                    if (building.stats.type!= "park" && (neighbor.stats.type == "residential") || neighbor.stats.type == "commercial") {
+                        neighbor.stats.happiness += 5; 
+                        building.stats.happiness += 5;
                     }
                 }
             }
@@ -92,6 +106,7 @@ export class BuildingSystem{
         }
     }
     update(frameRate: number){
+        if (Object.keys(this.worldMap).length === 0) return;
         var tempSustainability = 0;
         var tempHappiness = 0;
         var tempMoney = 0;
@@ -100,21 +115,40 @@ export class BuildingSystem{
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;
-                tempMoney += building.makeMoney();
+                console.log(this.sustainability, this.happiness, building.stats.sustainability);
+                tempMoney += building.makeMoney(this.sustainability, this.happiness, this.population, this.comCount);
             }
         }
         this.money+= tempMoney/frameRate;
-        this.money+=(this.total_production + this.total_usage)/frameRate;
+        this.money += this.population/(100*frameRate);
+        this.money+=(2*(this.total_production + this.total_usage))/frameRate;
         this.happiness = tempHappiness/Object.entries(this.worldMap).length;
         this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
         if(this.money < 0){
-            this.money -= 1;
+            this.money -= 0.2;
+            this.debtTimer += 1/frameRate;
+            if(this.debtTimer > 10){
+                this.scene.events.emit('DEBT_LIMIT_REACHED');
+            }
         }
-    const r = 0.5; 
-    if (this.resCount > 0) {
-        const growth = r * this.population * (1 - this.population / (this.resCount * 1000)); 
-        this.population += growth / frameRate;
+        else{
+            this.debtTimer = 0;
+        }
+    //sets growth rate based on sustainability and happiness, limits excessive negative growth rates    
+    var r = (this.sustainability + this.happiness * 2)/300; 
+    console.log(r);
+    if (r < 0){
+        r *= 0.2;
     }
+    if (this.resCount > 0) {
+        const k = 2; 
+        const saturation = this.population / (this.resCount * 1000);
+        const growth = r * 200 * (1 - Math.pow(saturation, k));        
+        this.population += growth / frameRate;
+        if(this.population < 0){
+            this.population = 0;
+        }
+        }
     }
     spendMoney(price: number): number{
         this.money -= price;
