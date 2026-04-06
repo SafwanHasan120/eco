@@ -4,10 +4,15 @@ import { events2 } from '../../events';
 
 export class InfoPopup extends Phaser.GameObjects.Container{
 
-    
-    constructor(scene : Phaser.Scene, data : any){
+    private isNext:boolean = false;
+    private tutorialIndex: number = 0;
+    constructor(scene : Phaser.Scene, data : any, tutorialIndex?: number){
         super(scene, scene.scale.width / 2, scene.scale.height / 2);
-        events2.on('NEXT_BUTTON', this.handleTutorialNext, this);
+        
+        this.tutorialIndex = tutorialIndex || 0;
+        events2.on(this.tutorialIndex.toString(), this.handleTutorialNext, this);
+        console.log("Tutorial Index in InfoPopup: " + this.tutorialIndex);
+        console.log(tutorialIndex);
         if(typeof data === "string"){
             const bg = scene.add.rectangle(250, 0, 400, 200, 0x536878).setOrigin(0.5);
             const text = scene.add.text(70, -80, data).setWordWrapWidth(360).setAlign('left-align').setFontSize(20).setOrigin(0, 0);
@@ -52,9 +57,10 @@ export class InfoPopup extends Phaser.GameObjects.Container{
     
     }
     handleTutorialNext() {
-        
-        console.log("Next button needed");
-        const next = this.scene.add.text(390, 60, "Next").setOrigin(0.5).setInteractive({ cursor: "pointer" });
+        //console.log("Next button needed");
+        if(this.isNext) return;
+        this.isNext = true;
+        const next = this.scene.add.text(900, 460, "Next").setOrigin(0.5).setInteractive({ cursor: "pointer" });
             next.setStyle({
                 fontFamily: 'Arial Black',
                 fontSize: 20,
@@ -63,10 +69,13 @@ export class InfoPopup extends Phaser.GameObjects.Container{
                 strokeThickness: 4,
                 align: 'left'
             });
+            next.setDepth(1001);
             next.on('pointerdown', () => {
                 events.emit('TUTORIAL_NEXT');
                 
+                
                 this.destroy();
+                next.destroy();
                 console.log("Next event");
                 
                 

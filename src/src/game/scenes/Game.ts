@@ -45,6 +45,12 @@ export class Game extends Scene
 
     create ()
     {
+        const originalEmit = events2.emit;
+
+events2.emit = function (event: string, ...args: any[]) {
+    console.log('[EMIT]', event, args);
+    return originalEmit.call(this, event, ...args);
+};
         this.events.on('DEBT_LIMIT_REACHED', this.handleGameOver, this);
         if(this.tutorialState){
             console.log("Tutorial Started");
@@ -121,7 +127,7 @@ export class Game extends Scene
             return;
         }
         this.tutorialIndex++;
-        this.hud.popups.show(this.tutorialText[this.tutorialIndex]);
+        this.hud.popups.show(this.tutorialText[this.tutorialIndex], this.tutorialIndex);
     }
     update() {
         // Prepare the new strings based on the EnergySystem state
@@ -149,60 +155,59 @@ export class Game extends Scene
     }
     tutorialMove(){
         if(this.tutorialIndex == 0) {
-            console.log("Tutorial Move 0");  
-            events2.emit('NEXT_BUTTON');
+            //console.log("Tutorial Move 0");  
+            events2.emit(this.tutorialIndex.toString());
             
         }
         if(this.tutorialIndex == 1) {
-            events2.emit('NEXT_BUTTON');
+            events2.emit(this.tutorialIndex.toString());
+            console.log(this.tutorialIndex.toString());  
             
         }
         if(this.tutorialIndex == 2) {
             if(this.buildinginfo && this.buildinginfo.type == "industrial") {
-                events2.emit('NEXT_BUTTON');
-                
+                events2.emit(this.tutorialIndex.toString());
+                //console.log(this.tutorialIndex.toString());  
             }
+            
             
         }
         if(this.tutorialIndex == 3) {
             if(this.all_buildings.indCount > 0) {
-                events2.emit('NEXT_BUTTON');
+                events2.emit(this.tutorialIndex.toString());
                 
             }            
         }
         if(this.tutorialIndex == 4) {
-            if(this.buildinginfo && this.buildinginfo.type == "coal") {
-                events2.emit('NEXT_BUTTON');
+            if(this.buildinginfo && this.buildinginfo.type == "coalPlant") {
+                events2.emit(this.tutorialIndex.toString());
                 
             }
             
         }
         if(this.tutorialIndex == 5) {
             if(this.all_buildings.money > 0) {
-                events2.emit('NEXT_BUTTON');
+                events2.emit(this.tutorialIndex.toString());
                 
             }
             
         }
         if(this.tutorialIndex == 6) {
             if(this.all_buildings.resCount > 0) {
-                events2.emit('NEXT_BUTTON');
+                events2.emit(this.tutorialIndex.toString());
                 
             }
             
         }
         if(this.tutorialIndex == 7) {
             if(this.all_buildings.sustainability > 0) {
-                events2.emit('NEXT_BUTTON');
+                events2.emit(this.tutorialIndex.toString());
                 
             }
             
         }
         if(this.tutorialIndex == 8) {
-            if(this.all_buildings.money > 0 && this.all_buildings.sustainability > 0 && this.all_buildings.happiness > 0) {
-                events2.emit('NEXT_BUTTON');
-                
-            }
+                events2.emit(this.tutorialIndex.toString());
             
         }
         
