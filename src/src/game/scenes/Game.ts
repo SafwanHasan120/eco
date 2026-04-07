@@ -44,6 +44,7 @@ export class Game extends Scene
     }
     init(){
         this.all_buildings = new BuildingSystem(this);
+        this.gameTimer = 0;
     }
 
     create (){ 
