@@ -29,11 +29,11 @@ export class Leaderboard extends Scene
             }).setOrigin(0.5);
         }
 
-        stats.sort((a, b) => b.population - a.population);
+        stats.sort((a, b) => b.score - a.score);
 
         let startY = 200;
         stats.forEach((entry, index) => {
-            const entryText = `${index + 1}. Population: ${entry.population}, Happiness: ${entry.happiness}%, Sustainability: ${entry.sustainability}%`;
+            const entryText = `${index + 1}. Score: ${Math.round(entry.score)}, Population: ${Math.round(entry.population)}, Happiness: ${entry.happiness}%, Sustainability: ${entry.sustainability}%`;
             this.add.text(512, startY + index * 40, entryText, {
                 fontFamily: 'Arial', fontSize: 24, color: '#ffff00',
                 stroke: '#000000', strokeThickness: 4

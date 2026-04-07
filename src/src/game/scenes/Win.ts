@@ -48,15 +48,19 @@ export class Win extends Scene
         this.add.text(512, 650, `Population: ${this.population.toFixed(0)}`, statsStyle).setOrigin(0.5);
 
 
+        
+        
+        const finalScore = (this.population * (100 + this.happiness + this.sustainability) / 100);
+        this.add.text(512, 700, `Score: ${finalScore.toFixed(0)}`, statsStyle).setOrigin(0.5);
+
         //Save stats to local storage
         saveStats({
+            score: finalScore,
             sustainability: this.sustainability,
             happiness: this.happiness,
             population: this.population
         });
-        
-        const finalScore = (this.population * (100 + this.happiness + this.sustainability) / 100);
-        this.add.text(512, 700, `Score: ${finalScore.toFixed(0)}`, statsStyle).setOrigin(0.5);
+
         this.input.once('pointerdown', () => {
             this.scene.start('MainMenu');
         });

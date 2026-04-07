@@ -1,4 +1,5 @@
 export type GameStats = {
+    score: number;
     population: number;
     happiness: number;
     sustainability: number;
