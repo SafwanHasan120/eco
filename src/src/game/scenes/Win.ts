@@ -43,9 +43,9 @@ export class Win extends Scene
         };
     
         // Displaying the data received from init()
-        this.add.text(512, 600, `Sustainability: ${this.sustainability}%`, statsStyle).setOrigin(0.5);
-        this.add.text(512, 650, `Happiness: ${this.happiness}%`, statsStyle).setOrigin(0.5);
-        this.add.text(512, 700, `Population: ${this.population}`, statsStyle).setOrigin(0.5);
+        this.add.text(512, 550, `Sustainability: ${this.sustainability.toFixed(0)}%`, statsStyle).setOrigin(0.5);
+        this.add.text(512, 600, `Happiness: ${this.happiness.toFixed(0)}%`, statsStyle).setOrigin(0.5);
+        this.add.text(512, 650, `Population: ${this.population.toFixed(0)}`, statsStyle).setOrigin(0.5);
 
 
         //Save stats to local storage
@@ -55,6 +55,8 @@ export class Win extends Scene
             population: this.population
         });
         
+        const finalScore = (this.population * (100 + this.happiness + this.sustainability) / 100);
+        this.add.text(512, 700, `Score: ${finalScore.toFixed(0)}`, statsStyle).setOrigin(0.5);
         this.input.once('pointerdown', () => {
             this.scene.start('MainMenu');
         });
