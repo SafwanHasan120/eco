@@ -1,4 +1,5 @@
 import { Scene } from 'phaser';
+import { saveStats } from '../utils/statsStorage';
 
 export class Win extends Scene
 {
@@ -46,6 +47,14 @@ export class Win extends Scene
         this.add.text(512, 650, `Happiness: ${this.happiness}%`, statsStyle).setOrigin(0.5);
         this.add.text(512, 700, `Population: ${this.population}`, statsStyle).setOrigin(0.5);
 
+
+        //Save stats to local storage
+        saveStats({
+            sustainability: this.sustainability,
+            happiness: this.happiness,
+            population: this.population
+        });
+        
         this.input.once('pointerdown', () => {
             this.scene.start('MainMenu');
         });
