@@ -1,30 +1,24 @@
 import Phaser from "phaser";
 import { events } from "../../events";
+import { events2 } from '../../events';
 
 export class InfoPopup extends Phaser.GameObjects.Container{
 
-    constructor(scene : Phaser.Scene, data : any){
+    private isNext:boolean = false;
+    private tutorialIndex: number = 0;
+    constructor(scene : Phaser.Scene, data : any, tutorialIndex?: number){
         super(scene, scene.scale.width / 2, scene.scale.height / 2);
+        
+        this.tutorialIndex = tutorialIndex || 0;
+        events2.on(this.tutorialIndex.toString(), this.handleTutorialNext, this);
+        console.log("Tutorial Index in InfoPopup: " + this.tutorialIndex);
+        console.log(tutorialIndex);
         if(typeof data === "string"){
             const bg = scene.add.rectangle(250, 0, 400, 200, 0x536878).setOrigin(0.5);
             const text = scene.add.text(70, -80, data).setWordWrapWidth(360).setAlign('left-align').setFontSize(20).setOrigin(0, 0);
-            const next = scene.add.text(390, 60, "Next").setOrigin(0.5).setInteractive({ cursor: "pointer" });
-            next.setStyle({
-                fontFamily: 'Arial Black',
-                fontSize: 20,
-                color: '#00ff00',
-                stroke: '#000000',
-                strokeThickness: 4,
-                align: 'left'
-            });
+            
 
-            next.on('pointerdown', () => {
-                events.emit('TUTORIAL_NEXT');
-                this.destroy();
-                
-            });
-
-            this.add([bg, text, next]);
+            this.add([bg, text]);
             this.setScrollFactor(0);
         }
         else{
@@ -61,6 +55,32 @@ export class InfoPopup extends Phaser.GameObjects.Container{
         
         scene.add.existing(this);
     
+    }
+    handleTutorialNext() {
+        //console.log("Next button needed");
+        if(this.isNext) return;
+        this.isNext = true;
+        const next = this.scene.add.text(900, 460, "Next").setOrigin(0.5).setInteractive({ cursor: "pointer" });
+            next.setStyle({
+                fontFamily: 'Arial Black',
+                fontSize: 20,
+                color: '#00ff00',
+                stroke: '#000000',
+                strokeThickness: 4,
+                align: 'left'
+            });
+            next.setDepth(1001);
+            next.on('pointerdown', () => {
+                events.emit('TUTORIAL_NEXT');
+                
+                
+                this.destroy();
+                next.destroy();
+                console.log("Next event");
+                
+                
+            });
+                
     }
     
 }   

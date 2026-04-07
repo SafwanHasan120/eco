@@ -6,11 +6,11 @@ export class PopupManager{
     constructor(scene: Phaser.Scene){
         this.scene = scene
     }
-    show(data: any){
+    show(data: any, tutorialIndex?: number){
         if(this.active){
             this.active.destroy()
         }
-        this.active = new InfoPopup(this.scene, data);
+        this.active = new InfoPopup(this.scene, data, tutorialIndex);
         this.active.setDepth(1000); // Ensure it is on top of other UI elements
     }
     close(){
