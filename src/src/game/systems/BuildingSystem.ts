@@ -86,7 +86,7 @@ export class BuildingSystem{
             this.indCount--;
         } else if (building.stats.type === "residential") {
             this.resCount--;
-            this.population -= 500; 
+            if (this.resCount == 0) this.population = 0;
         } else if (building.stats.type === "commercial") {
             this.comCount--;
         }
