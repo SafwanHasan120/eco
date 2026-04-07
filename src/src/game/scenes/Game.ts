@@ -43,10 +43,14 @@ export class Game extends Scene
         super('Game');
     }
     init(){
-        this.all_buildings = new BuildingSystem(this);
+        this.all_buildings = new BuildingSystem();
     }
 
     create ()
+    { 
+        this.events.on('demolishBuilding', (x: number, y: number) => {
+            this.handleBuildingDemolish(x, y);
+        }, this);
     {
         const originalEmit = events2.emit;
 
@@ -162,6 +166,10 @@ events2.emit = function (event: string, ...args: any[]) {
     }
     handleGameOver(){
         this.scene.start('GameOver');
+    }
+
+    handleBuildingDemolish (x: number, y: number){
+        this.all_buildings.demolishBuilding(x, y);
     }
     tutorialMove(){
         if(this.tutorialIndex == 0) {

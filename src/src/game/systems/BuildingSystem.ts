@@ -1,7 +1,6 @@
 import { Building } from '../objects/Buildings/Building';
 type WorldMap = Record<string, Building>;
 export class BuildingSystem{
-    private scene: Phaser.Scene;
     public stored_energy: number = 0;
     public max_storage: number = 0;
     public total_production: number = 0;
@@ -18,8 +17,8 @@ export class BuildingSystem{
     public gameTimer: number = 0;
     //public buildings: Building[];
     
-    constructor(scene: Phaser.Scene){{
-            this.scene = scene;
+    constructor(){{
+            //this.buildings = [];
         };
     }
 
@@ -71,7 +70,32 @@ export class BuildingSystem{
                 }
             }
         }
+
     }
+
+    demolishBuilding(x: number, y: number): void {
+        const key = this.getCoordKey(x, y);
+        const building = this.worldMap[key];
+        if (!building) {
+            console.warn(`No building found at ${x}, ${y} to demolish.`);
+            return;
+        }
+        this.total_usage -= building.stats.electricityUsage;
+        this.total_production -= building.stats.electricityGenerator;
+        if (building.stats.type === "industrial") {
+            this.indCount--;
+        } else if (building.stats.type === "residential") {
+            this.resCount--;
+            if (this.resCount == 0) this.population = 0;
+        } else if (building.stats.type === "commercial") {
+            this.comCount--;
+        }
+        building.destroy();
+
+        delete this.worldMap[key];
+
+        console.log(`Building at ${x}, ${y} has been removed.`);
+        }
 
     getBuilding(x: number, y: number): Building {
         if (this.worldMap[this.getCoordKey(x, y)] != undefined){
@@ -87,6 +111,7 @@ export class BuildingSystem{
         var tempHappiness = 0;
         var tempMoney = 0;
         for (const [location, building] of Object.entries(this.worldMap)){
+            console.log(Object.values(building.stats));
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;

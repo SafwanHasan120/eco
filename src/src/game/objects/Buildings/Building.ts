@@ -33,7 +33,7 @@ export class Building extends Phaser.GameObjects.Container{
             if(pointer.rightButtonDown()) {
                 return;
             }
-            hud.popups.show(this.stats);
+            hud.popups.show(this);
         });
     }
     makeMoney(sustainability: number, happiness: number, population: number, comCount: number) : number{
