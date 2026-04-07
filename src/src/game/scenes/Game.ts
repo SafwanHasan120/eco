@@ -43,21 +43,19 @@ export class Game extends Scene
         super('Game');
     }
     init(){
-        this.all_buildings = new BuildingSystem();
+        this.all_buildings = new BuildingSystem(this);
     }
 
-    create ()
-    { 
+    create (){ 
         this.events.on('demolishBuilding', (x: number, y: number) => {
             this.handleBuildingDemolish(x, y);
         }, this);
-    {
+    
         const originalEmit = events2.emit;
-
-events2.emit = function (event: string, ...args: any[]) {
-    console.log('[EMIT]', event, args);
-    return originalEmit.call(this, event, ...args);
-};
+        events2.emit = function (event: string, ...args: any[]) {
+            console.log('[EMIT]', event, args);
+            return originalEmit.call(this, event, ...args);
+        };
         this.events.on('DEBT_LIMIT_REACHED', this.handleGameOver, this);
         if(this.tutorialState){
             console.log("Tutorial Started");
@@ -160,7 +158,7 @@ events2.emit = function (event: string, ...args: any[]) {
     
         // Update the UI panel
         this.stats.updateStats(stats2);
-        if(this.gameTimer > 5){
+        if(this.gameTimer > 25){
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.happiness});
         }
     }
@@ -231,5 +229,5 @@ events2.emit = function (event: string, ...args: any[]) {
         
     }
 
-
 }
+
