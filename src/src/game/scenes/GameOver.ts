@@ -26,7 +26,7 @@ export class GameOver extends Scene
         });
         this.gameover_text.setOrigin(0.5);
 
-        this.input.once('pointerover', () => {
+        this.input.once('pointerdown', () => {
 
             this.scene.start('MainMenu');
 

@@ -15,10 +15,11 @@ export class BuildingSystem{
     public population: number = 0;
     public debtTimer: number = 0;
     public gameTimer: number = 0;
+    public scene: Phaser.Scene;
     //public buildings: Building[];
     
-    constructor(){{
-            //this.buildings = [];
+    constructor(scene: Phaser.Scene){{
+            this.scene = scene;
         };
     }
 
