@@ -160,7 +160,7 @@ export class Game extends Scene
     
         // Update the UI panel
         this.stats.updateStats(stats2);
-        if(this.gameTimer > 10){
+        if(this.gameTimer > 125){
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.population});
         }
     }
