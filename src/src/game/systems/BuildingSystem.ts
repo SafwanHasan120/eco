@@ -19,6 +19,7 @@ export class BuildingSystem{
     public debtTimer: number = 0;
     public gameTimer: number = 0;
     public scene: Phaser.Scene;
+    public pollution: number = 0;
     //public buildings: Building[];
     
     constructor(scene: Phaser.Scene){{
@@ -42,14 +43,16 @@ export class BuildingSystem{
         this.worldMap[key] = building;
         if(building.stats.type === "industrial") {
             this.indCount++;
+            this.pollution +=5;
         } else if(building.stats.type === "residential") {
             this.resCount++;
-            this.population += 10;
+            this.population += 15;
         } else if(building.stats.type === "commercial") {
             this.comCount++;
         }
         else if(building.stats.type === "coalPlant"){
             this.coalCount++;
+            this.pollution +=15;
         }
         else if(building.stats.type === "windTurbine"){
             this.windCount++;
@@ -143,6 +146,7 @@ export class BuildingSystem{
         this.money+=(2*(this.total_production + this.total_usage))/frameRate;
         this.happiness = tempHappiness/Object.entries(this.worldMap).length;
         this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
+        this.sustainability -= this.pollution;
         if(this.money < 0){
             this.money -= 0.2;
             this.debtTimer += 1/frameRate;
