@@ -33,7 +33,8 @@ export class Game extends Scene
         "Now place a coal plant by hitting 4 and placing it. Coal plants produce a lot of energy but are very bad for the environment and happiness.",
         "Notice how your money is now going up. This is because you now have energy production",
         "Lets get some people into this city. Place a residential building (Hit 1 on your keyboard).",
-        "Congrats! You now have people living in your city, but your sustainability low is pretty low. Try placing some wind turbines (5 on your keyboard).",
+        "Congrats! You now have people living in your city, but your sustainability low is pretty low. Try placing some wind turbines (5 on your keyboard) until you have a positive value.",
+        "Now that you have some energy production and people, try placing some commercial buildings (3 on your keyboard) to make more money and increase happiness!",
         "Now, you have to survive for 10 minutes without going bankrupt. Make sure to keep your people happy and your city sustainable!"
     ]
     private tutorialIndex: number = 0;
@@ -54,14 +55,14 @@ export class Game extends Scene
     
         const originalEmit = events2.emit;
         events2.emit = function (event: string, ...args: any[]) {
-            console.log('[EMIT]', event, args);
+            //console.log('[EMIT]', event, args);
             return originalEmit.call(this, event, ...args);
         };
         this.events.on('DEBT_LIMIT_REACHED', this.handleGameOver, this);
         if(this.tutorialState){
-            console.log("Tutorial Started");
+            //console.log("Tutorial Started");
         }
-        console.log("Scene Create Started");
+        //console.log("Scene Create Started");
         this.input.mouse?.disableContextMenu();
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x00ff00);
@@ -104,6 +105,10 @@ export class Game extends Scene
             }
             const snappedX = Math.floor(pointer.x/building_spacing) * building_spacing;
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
+            if (this.all_buildings.getBuilding(snappedX, snappedY) != undefined){
+                //console.log("Building already exists at this location");
+                return;
+            }
             this.all_buildings.addBuilding(snappedX, snappedY, new Building(this, snappedX, snappedY, this.buildinginfo, this.hud));
             this.add.existing(this.all_buildings.getBuilding(snappedX, snappedY));
             this.all_buildings.spendMoney(this.all_buildings.getBuilding(snappedX, snappedY).stats.cost)
@@ -178,7 +183,7 @@ export class Game extends Scene
         }
         if(this.tutorialIndex == 1) {
             events2.emit(this.tutorialIndex.toString());
-            console.log(this.tutorialIndex.toString());  
+            //console.log(this.tutorialIndex.toString());  
             
         }
         if(this.tutorialIndex == 2) {
@@ -196,7 +201,7 @@ export class Game extends Scene
             }            
         }
         if(this.tutorialIndex == 4) {
-            if(this.buildinginfo && this.buildinginfo.type == "coalPlant") {
+            if(this.buildinginfo && this.all_buildings.coalCount > 0) {
                 events2.emit(this.tutorialIndex.toString());
                 
             }
@@ -223,9 +228,13 @@ export class Game extends Scene
             }
             
         }
-        if(this.tutorialIndex == 8) {
-                events2.emit(this.tutorialIndex.toString());
+        if(this.tutorialIndex == 8 && this.all_buildings.comCount > 0) {
+            events2.emit(this.tutorialIndex.toString());
             
+        }
+        if(this.tutorialIndex == 9) {
+            events2.emit(this.tutorialIndex.toString());
+
         }
         
     }

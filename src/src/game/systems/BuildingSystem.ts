@@ -10,6 +10,9 @@ export class BuildingSystem{
     public resCount: number = 0;
     public comCount: number = 0;
     public indCount: number = 0;
+    public coalCount: number = 0;
+    public windCount: number = 0;
+    public parkCount: number = 0;
     public sustainability: number = 0;
     public happiness: number = 0;
     public population: number = 0;
@@ -45,6 +48,16 @@ export class BuildingSystem{
         } else if(building.stats.type === "commercial") {
             this.comCount++;
         }
+        else if(building.stats.type === "coalPlant"){
+            this.coalCount++;
+        }
+        else if(building.stats.type === "windTurbine"){
+            this.windCount++;
+        }
+        else if(building.stats.type === "park"){
+            this.parkCount++;
+        }
+            
         const [a, b] = key.split(',').map(Number);
         for (let dx = -1; dx <= 1; dx++) {
             for (let dy = -1; dy <= 1; dy++) {
@@ -102,7 +115,7 @@ export class BuildingSystem{
 
         delete this.worldMap[key];
 
-        console.log(`Building at ${x}, ${y} has been removed.`);
+        //console.log(`Building at ${x}, ${y} has been removed.`);
         }
 
     getBuilding(x: number, y: number): Building {
@@ -142,7 +155,7 @@ export class BuildingSystem{
         }
     //sets growth rate based on sustainability and happiness, limits excessive negative growth rates    
     var r = (this.sustainability + this.happiness * 2)/300; 
-    console.log(r);
+    //console.log(r);
     if (r < 0){
         r *= 0.2;
     }
