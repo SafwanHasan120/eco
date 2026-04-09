@@ -33,7 +33,8 @@ export class Game extends Scene
         "Now place a coal plant by hitting 4 and placing it. Coal plants produce a lot of energy but are very bad for the environment and happiness.",
         "Notice how your money is now going up. This is because you now have energy production",
         "Lets get some people into this city. Place a residential building (Hit 1 on your keyboard).",
-        "Congrats! You now have people living in your city, but your sustainability low is pretty low. Try placing some wind turbines (5 on your keyboard).",
+        "Congrats! You now have people living in your city, but your sustainability low is pretty low. Try placing some wind turbines (5 on your keyboard) until you have a positive value.",
+        "Now that you have some energy production and people, try placing some commercial buildings (3 on your keyboard) to make more money and increase happiness!",
         "Now, you have to survive for 10 minutes without going bankrupt. Make sure to keep your people happy and your city sustainable!"
     ]
     private tutorialIndex: number = 0;
@@ -159,7 +160,7 @@ export class Game extends Scene
     
         // Update the UI panel
         this.stats.updateStats(stats2);
-        if(this.gameTimer > 5){
+        if(this.gameTimer > 10){
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.population});
         }
     }
@@ -196,7 +197,7 @@ export class Game extends Scene
             }            
         }
         if(this.tutorialIndex == 4) {
-            if(this.buildinginfo && this.buildinginfo.type == "coalPlant") {
+            if(this.buildinginfo && this.all_buildings.coalCount > 0) {
                 events2.emit(this.tutorialIndex.toString());
                 
             }
@@ -223,9 +224,13 @@ export class Game extends Scene
             }
             
         }
-        if(this.tutorialIndex == 8) {
-                events2.emit(this.tutorialIndex.toString());
+        if(this.tutorialIndex == 8 && this.all_buildings.comCount > 0) {
+            events2.emit(this.tutorialIndex.toString());
             
+        }
+        if(this.tutorialIndex == 9) {
+            events2.emit(this.tutorialIndex.toString());
+
         }
         
     }
