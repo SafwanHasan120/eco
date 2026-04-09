@@ -66,18 +66,25 @@ export class BuildingSystem{
                 const neighbor = this.worldMap[neighborKey];
                 if(neighbor){
                     if (building.stats.type!= "industrial" && (neighbor.stats.type == "industrial") || neighbor.stats.type == "coalPlant") {
+                        console.log("case one");
                         neighbor.stats.happiness -= 5; 
                         building.stats.happiness -= 5;
                     }
                     if (neighbor.stats.type!= "industrial" && (building.stats.type == "industrial") || building.stats.type == "coalPlant") {
+                        console.log("case two");
+
                         neighbor.stats.happiness -= 5; 
                         building.stats.happiness -= 5;
                     }
-                    if (neighbor.stats.type!= "park" && (building.stats.type == "residential") || building.stats.type == "commercial") {
+                    if (neighbor.stats.type == "park" && ((building.stats.type == "residential") || building.stats.type == "commercial")) {
+                        console.log("case three");
+
                         neighbor.stats.happiness += 5; 
                         building.stats.happiness += 5;
                     }
-                    if (building.stats.type!= "park" && (neighbor.stats.type == "residential") || neighbor.stats.type == "commercial") {
+                    if (building.stats.type== "park" && ((neighbor.stats.type == "residential") || neighbor.stats.type == "commercial")) {
+                        console.log("case four");
+
                         neighbor.stats.happiness += 5; 
                         building.stats.happiness += 5;
                     }
@@ -125,11 +132,9 @@ export class BuildingSystem{
         var tempHappiness = 0;
         var tempMoney = 0;
         for (const [location, building] of Object.entries(this.worldMap)){
-            //console.log(Object.values(building.stats));
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;
-                //console.log(this.sustainability, this.happiness, building.stats.sustainability);
                 tempMoney += building.makeMoney(this.sustainability, this.happiness, this.population, this.comCount);
             }
         }
