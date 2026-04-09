@@ -55,14 +55,14 @@ export class Game extends Scene
     
         const originalEmit = events2.emit;
         events2.emit = function (event: string, ...args: any[]) {
-            console.log('[EMIT]', event, args);
+            //console.log('[EMIT]', event, args);
             return originalEmit.call(this, event, ...args);
         };
         this.events.on('DEBT_LIMIT_REACHED', this.handleGameOver, this);
         if(this.tutorialState){
-            console.log("Tutorial Started");
+            //console.log("Tutorial Started");
         }
-        console.log("Scene Create Started");
+        //console.log("Scene Create Started");
         this.input.mouse?.disableContextMenu();
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x00ff00);
@@ -105,6 +105,10 @@ export class Game extends Scene
             }
             const snappedX = Math.floor(pointer.x/building_spacing) * building_spacing;
             const snappedY = Math.floor(pointer.y/building_spacing) * building_spacing;
+            if (this.all_buildings.getBuilding(snappedX, snappedY) != undefined){
+                //console.log("Building already exists at this location");
+                return;
+            }
             this.all_buildings.addBuilding(snappedX, snappedY, new Building(this, snappedX, snappedY, this.buildinginfo, this.hud));
             this.add.existing(this.all_buildings.getBuilding(snappedX, snappedY));
             this.all_buildings.spendMoney(this.all_buildings.getBuilding(snappedX, snappedY).stats.cost)
@@ -179,7 +183,7 @@ export class Game extends Scene
         }
         if(this.tutorialIndex == 1) {
             events2.emit(this.tutorialIndex.toString());
-            console.log(this.tutorialIndex.toString());  
+            //console.log(this.tutorialIndex.toString());  
             
         }
         if(this.tutorialIndex == 2) {

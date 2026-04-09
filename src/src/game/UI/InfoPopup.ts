@@ -9,11 +9,12 @@ export class InfoPopup extends Phaser.GameObjects.Container{
     constructor(scene : Phaser.Scene, data : any, tutorialIndex?: number){
         super(scene, scene.scale.width / 2, scene.scale.height / 2);
         
-        this.tutorialIndex = tutorialIndex || 0;
-        events2.on(this.tutorialIndex.toString(), this.handleTutorialNext, this);
-        console.log("Tutorial Index in InfoPopup: " + this.tutorialIndex);
-        console.log(tutorialIndex);
+
+        //console.log("Tutorial Index in InfoPopup: " + this.tutorialIndex);
+        //console.log(tutorialIndex);
         if(typeof data === "string"){
+            this.tutorialIndex = tutorialIndex || 0;
+            events2.on(this.tutorialIndex.toString(), this.handleTutorialNext, this);
             const bg = scene.add.rectangle(250, 0, 400, 200, 0x536878).setOrigin(0.5);
             const text = scene.add.text(70, -80, data).setWordWrapWidth(360).setAlign('left-align').setFontSize(20).setOrigin(0, 0);
             
@@ -22,7 +23,7 @@ export class InfoPopup extends Phaser.GameObjects.Container{
             this.setScrollFactor(0);
         }
         else{
-            console.log("Data is BuildingInfo");
+            //console.log("Data is BuildingInfo");
             const bg = scene.add.rectangle(0, 0, 600, 400, 0x536878).setOrigin(0.5);
 
 
@@ -90,7 +91,7 @@ export class InfoPopup extends Phaser.GameObjects.Container{
                 
                 this.destroy();
                 next.destroy();
-                console.log("Next event");
+                //console.log("Next event");
                 
                 
             });

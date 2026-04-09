@@ -108,7 +108,7 @@ export class BuildingSystem{
 
         delete this.worldMap[key];
 
-        console.log(`Building at ${x}, ${y} has been removed.`);
+        //console.log(`Building at ${x}, ${y} has been removed.`);
         }
 
     getBuilding(x: number, y: number): Building {
@@ -125,11 +125,11 @@ export class BuildingSystem{
         var tempHappiness = 0;
         var tempMoney = 0;
         for (const [location, building] of Object.entries(this.worldMap)){
-            console.log(Object.values(building.stats));
+            //console.log(Object.values(building.stats));
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;
-                console.log(this.sustainability, this.happiness, building.stats.sustainability);
+                //console.log(this.sustainability, this.happiness, building.stats.sustainability);
                 tempMoney += building.makeMoney(this.sustainability, this.happiness, this.population, this.comCount);
             }
         }
@@ -150,7 +150,7 @@ export class BuildingSystem{
         }
     //sets growth rate based on sustainability and happiness, limits excessive negative growth rates    
     var r = (this.sustainability + this.happiness * 2)/300; 
-    console.log(r);
+    //console.log(r);
     if (r < 0){
         r *= 0.2;
     }

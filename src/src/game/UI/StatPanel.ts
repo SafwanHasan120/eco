@@ -17,10 +17,11 @@ export class StatPanel{
                 strokeThickness: 4,
                 align: 'left'
             });
-
             this.score_texts.push(textObj);
             this.container.add(textObj);
+            this.container.setDepth(100); // Ensure it is above other game elements
         });
+        
         
     }
 
