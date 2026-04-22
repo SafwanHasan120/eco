@@ -11,7 +11,6 @@ import { createCoalPlant } from '../objects/BuildingInfo';
 import { createWindTurbine } from '../objects/BuildingInfo';
 import { createPark } from '../objects/BuildingInfo';
 import { events } from '../../events';
-import { events2 } from '../../events';
 
 const building_spacing: number = 68;
 export class Game extends Scene
@@ -25,6 +24,7 @@ export class Game extends Scene
     buildinginfo: BuildingInfo;
     gameTimer: number = 0;
     money: number = 0;
+    private next_disaster_time: number = Math.random() * 10 + 10; 
     private hud!: HUD;
     public tutorialState: boolean = false;
     private tutorialText: string[] = ["Welcome to our click through tutorial! Hit next to continue", "You can select different types of buildings to place!", 
@@ -53,8 +53,8 @@ export class Game extends Scene
             this.handleBuildingDemolish(x, y);
         }, this);
     
-        const originalEmit = events2.emit;
-        events2.emit = function (event: string, ...args: any[]) {
+        const originalEmit = events.emit;
+        events.emit = function (event: string, ...args: any[]) {
             //console.log('[EMIT]', event, args);
             return originalEmit.call(this, event, ...args);
         };
@@ -164,6 +164,11 @@ export class Game extends Scene
     
         // Update the UI panel
         this.stats.updateStats(stats2);
+        if(this.gameTimer > this.next_disaster_time){
+            this.next_disaster_time += Math.random() * 10 + 10;
+            events.once('DISASTER_EVENT', this.all_buildings.handleDisaster, this.all_buildings);
+            events.emit('DISASTER_EVENT');
+        }
         if(this.gameTimer > 200){
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.population});
         }
@@ -178,17 +183,17 @@ export class Game extends Scene
     tutorialMove(){
         if(this.tutorialIndex == 0) {
             //console.log("Tutorial Move 0");  
-            events2.emit(this.tutorialIndex.toString());
+            events.emit(this.tutorialIndex.toString());
             
         }
         if(this.tutorialIndex == 1) {
-            events2.emit(this.tutorialIndex.toString());
+            events.emit(this.tutorialIndex.toString());
             //console.log(this.tutorialIndex.toString());  
             
         }
         if(this.tutorialIndex == 2) {
             if(this.buildinginfo && this.buildinginfo.type == "industrial") {
-                events2.emit(this.tutorialIndex.toString());
+                events.emit(this.tutorialIndex.toString());
                 //console.log(this.tutorialIndex.toString());  
             }
             
@@ -196,44 +201,44 @@ export class Game extends Scene
         }
         if(this.tutorialIndex == 3) {
             if(this.all_buildings.indCount > 0) {
-                events2.emit(this.tutorialIndex.toString());
+                events.emit(this.tutorialIndex.toString());
                 
             }            
         }
         if(this.tutorialIndex == 4) {
             if(this.buildinginfo && this.all_buildings.coalCount > 0) {
-                events2.emit(this.tutorialIndex.toString());
+                events.emit(this.tutorialIndex.toString());
                 
             }
             
         }
         if(this.tutorialIndex == 5) {
             if(this.all_buildings.money > 0) {
-                events2.emit(this.tutorialIndex.toString());
+                events.emit(this.tutorialIndex.toString());
                 
             }
             
         }
         if(this.tutorialIndex == 6) {
             if(this.all_buildings.resCount > 0) {
-                events2.emit(this.tutorialIndex.toString());
+                events.emit(this.tutorialIndex.toString());
                 
             }
             
         }
         if(this.tutorialIndex == 7) {
             if(this.all_buildings.sustainability > 0) {
-                events2.emit(this.tutorialIndex.toString());
+                events.emit(this.tutorialIndex.toString());
                 
             }
             
         }
         if(this.tutorialIndex == 8 && this.all_buildings.comCount > 0) {
-            events2.emit(this.tutorialIndex.toString());
+            events.emit(this.tutorialIndex.toString());
             
         }
         if(this.tutorialIndex == 9) {
-            events2.emit(this.tutorialIndex.toString());
+            events.emit(this.tutorialIndex.toString());
 
         }
         

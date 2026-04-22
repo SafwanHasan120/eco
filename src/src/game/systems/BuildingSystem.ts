@@ -173,6 +173,33 @@ export class BuildingSystem{
         }
         }
     }
+    handleDisaster(){
+        console.log("Disaster event triggered!");
+        /*
+        const keys = Object.keys(this.worldMap);
+        if (keys.length === 0) return;
+
+        const min = Math.ceil(keys.length * 0.1);
+        const max = Math.ceil(keys.length * 0.3);
+        const count = Phaser.Math.Between(min, max);
+
+        const availableKeys = [...keys];
+
+        for (let i = 0; i < count; i++) {
+            if (availableKeys.length === 0) break;
+
+            const index = Phaser.Math.Between(0, availableKeys.length - 1);
+            const key = availableKeys[index];
+
+            availableKeys.splice(index, 1);
+
+            const [x, y] = key.split(',').map(Number);
+
+            this.demolishBuilding(x, y);
+        }
+            */
+
+    }
     spendMoney(price: number): number{
         this.money -= price;
         return this.money;
