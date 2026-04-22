@@ -175,7 +175,7 @@ export class BuildingSystem{
     }
     handleDisaster(){
         console.log("Disaster event triggered!");
-        /*
+        
         const keys = Object.keys(this.worldMap);
         if (keys.length === 0) return;
 
@@ -197,7 +197,7 @@ export class BuildingSystem{
 
             this.demolishBuilding(x, y);
         }
-            */
+            
 
     }
     spendMoney(price: number): number{
