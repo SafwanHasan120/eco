@@ -81,8 +81,7 @@ Open the terminal and run the commands below:
 
 ## Current Sprint Goal
 
-> **By the end of Sprint 3, the user will be able to see how good they are doing in the game, win
-or lose the game, and demolish buildings**
+> **By the end of Sprint 4, a user will be able to experience natural disasters and see its impact on the city, and also see tooltips on UI elements and save in progress games.**
 
 ---
 
