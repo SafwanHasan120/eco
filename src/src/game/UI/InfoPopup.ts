@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { events } from "../../events";
-import { events2 } from '../../events';
+
 
 export class InfoPopup extends Phaser.GameObjects.Container{
 
@@ -14,7 +14,7 @@ export class InfoPopup extends Phaser.GameObjects.Container{
         //console.log(tutorialIndex);
         if(typeof data === "string"){
             this.tutorialIndex = tutorialIndex || 0;
-            events2.on(this.tutorialIndex.toString(), this.handleTutorialNext, this);
+            events.on(this.tutorialIndex.toString(), this.handleTutorialNext, this);
             const bg = scene.add.rectangle(250, 0, 400, 200, 0x536878).setOrigin(0.5);
             const text = scene.add.text(70, -80, data).setWordWrapWidth(360).setAlign('left-align').setFontSize(20).setOrigin(0, 0);
             
