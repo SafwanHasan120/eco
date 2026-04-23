@@ -6,13 +6,17 @@ export class InfoPopup extends Phaser.GameObjects.Container{
 
     private isNext:boolean = false;
     private tutorialIndex: number = 0;
-    constructor(scene : Phaser.Scene, data : any, tutorialIndex?: number){
+
+    constructor(scene : Phaser.Scene, data : any, type: string, tutorialIndex?: number){
         super(scene, scene.scale.width / 2, scene.scale.height / 2);
         
 
         //console.log("Tutorial Index in InfoPopup: " + this.tutorialIndex);
         //console.log(tutorialIndex);
-        if(typeof data === "string"){
+        if(type === "disaster"){
+
+        }
+        else if(type === "tutorial"){
             this.tutorialIndex = tutorialIndex || 0;
             events.on(this.tutorialIndex.toString(), this.handleTutorialNext, this);
             const bg = scene.add.rectangle(250, 0, 400, 200, 0x536878).setOrigin(0.5);

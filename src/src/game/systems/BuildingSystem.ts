@@ -1,4 +1,5 @@
 import { Building } from '../objects/Buildings/Building';
+import { HUD } from "../UI/HUD";
 type WorldMap = Record<string, Building>;
 export class BuildingSystem{
     public stored_energy: number = 0;
@@ -20,6 +21,8 @@ export class BuildingSystem{
     public gameTimer: number = 0;
     public scene: Phaser.Scene;
     public pollution: number = 0;
+    private hud!: HUD;
+
     //public buildings: Building[];
     
     constructor(scene: Phaser.Scene){{
@@ -200,6 +203,7 @@ export class BuildingSystem{
 
             this.demolishBuilding(x, y);
         }
+        this.hud.popups.show(this.tutorialText[this.tutorialIndex], "tutorial", this.tutorialIndex);
 
     }
     spendMoney(price: number): number{

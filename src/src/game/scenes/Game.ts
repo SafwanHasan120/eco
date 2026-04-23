@@ -88,7 +88,7 @@ export class Game extends Scene
         ]);
 
         if(this.tutorialState){
-            this.hud.popups.show(this.tutorialText[this.tutorialIndex]);
+            this.hud.popups.show(this.tutorialText[this.tutorialIndex], "tutorial");
                
            }
 
@@ -142,7 +142,7 @@ export class Game extends Scene
             return;
         }
         this.tutorialIndex++;
-        this.hud.popups.show(this.tutorialText[this.tutorialIndex], this.tutorialIndex);
+        this.hud.popups.show(this.tutorialText[this.tutorialIndex], "tutorial", this.tutorialIndex);
     }
     update() {
         // Prepare the new strings based on the EnergySystem state
