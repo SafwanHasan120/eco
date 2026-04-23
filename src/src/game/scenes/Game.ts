@@ -24,9 +24,10 @@ export class Game extends Scene
     buildinginfo: BuildingInfo;
     gameTimer: number = 0;
     money: number = 0;
-    private next_disaster_time: number = Math.random() * 10 + 10; 
+    private next_disaster_time: number = 0; 
     private hud!: HUD;
     public tutorialState: boolean = false;
+
     private tutorialText: string[] = ["Welcome to our click through tutorial! Hit next to continue", "You can select different types of buildings to place!", 
         "Hit 2 on your keyboard to select an industrial building, which produces energy but makes your citizens unhappy.",
         "Now, right click anywhere on the screen to place the building!", 
@@ -49,9 +50,9 @@ export class Game extends Scene
     }
 
     create (){ 
-        this.events.on('demolishBuilding', (x: number, y: number) => {
+        /*this.events.on('demolishBuilding', (x: number, y: number) => {
             this.handleBuildingDemolish(x, y);
-        }, this);
+        }, this);*/
     
         const originalEmit = events.emit;
         events.emit = function (event: string, ...args: any[]) {
@@ -164,11 +165,19 @@ export class Game extends Scene
     
         // Update the UI panel
         this.stats.updateStats(stats2);
+        /*
         if(this.gameTimer > this.next_disaster_time){
             this.next_disaster_time += Math.random() * 10 + 10;
             events.once('DISASTER_EVENT', this.all_buildings.handleDisaster, this.all_buildings);
             events.emit('DISASTER_EVENT');
-        }
+        }*/
+       this.input.keyboard?.on('keydown', (event: KeyboardEvent) => {
+            if (event.key === 'd' && this.next_disaster_time < this.gameTimer) {
+                this.next_disaster_time = this.gameTimer + 2;
+                events.once('DISASTER_EVENT', this.all_buildings.handleDisaster, this.all_buildings);
+                events.emit('DISASTER_EVENT');
+            }
+       });
         if(this.gameTimer > 200){
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.population});
         }
