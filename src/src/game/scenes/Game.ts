@@ -45,7 +45,8 @@ export class Game extends Scene
         super('Game');
     }
     init(){
-        this.all_buildings = new BuildingSystem(this);
+        this.hud = new HUD(this);
+        this.all_buildings = new BuildingSystem(this, this.hud);
         this.gameTimer = 0;
     }
 
@@ -74,7 +75,7 @@ export class Game extends Scene
         //const bigBuilding = new Building(this, 200, 200, this.default_building);
         //this.add.existing(bigBuilding);
         //bigBuilding.setDepth(1);
-        this.hud = new HUD(this);
+        
 
         this.stats = new StatPanel(this, [
             "Energy: 0 / 0",
@@ -88,7 +89,7 @@ export class Game extends Scene
         ]);
 
         if(this.tutorialState){
-            this.hud.popups.show(this.tutorialText[this.tutorialIndex]);
+            this.hud.popups.show(this.tutorialText[this.tutorialIndex], "tutorial");
                
            }
 
@@ -142,7 +143,7 @@ export class Game extends Scene
             return;
         }
         this.tutorialIndex++;
-        this.hud.popups.show(this.tutorialText[this.tutorialIndex], this.tutorialIndex);
+        this.hud.popups.show(this.tutorialText[this.tutorialIndex], "tutorial", this.tutorialIndex);
     }
     update() {
         // Prepare the new strings based on the EnergySystem state
