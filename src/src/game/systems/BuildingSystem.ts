@@ -1,5 +1,7 @@
 import { Building } from '../objects/Buildings/Building';
 import { HUD } from "../UI/HUD";
+import {DisasterInfo} from '../objects/DisasterInfo';
+
 type WorldMap = Record<string, Building>;
 export class BuildingSystem{
     public stored_energy: number = 0;
@@ -25,8 +27,9 @@ export class BuildingSystem{
 
     //public buildings: Building[];
     
-    constructor(scene: Phaser.Scene){{
+    constructor(scene: Phaser.Scene, hud: HUD){{
             this.scene = scene;
+            this.hud = hud;
         };
     }
 
@@ -187,10 +190,22 @@ export class BuildingSystem{
         console.log(`Disaster factor: ${factor.toFixed(2)}, Min factor: ${minFactor.toFixed(2)}, Max factor: ${maxFactor.toFixed(2)}`);
         const min = Math.ceil(keys.length * minFactor);
         const max = Math.ceil(keys.length * maxFactor);
-        const count = Phaser.Math.Between(min, max);
+        let count = Phaser.Math.Between(min, max);
+        let disaster: string = "'";
+        if(count / keys.length > 0.5){
+            disaster = "hurricane";
+        } else if(count / keys.length > 0.3){
+            disaster = "earthquake";
+        } else if(count / keys.length > 0.1){
+            disaster = "flood";
+        }
+
 
         const availableKeys = [...keys];
 
+        if(count > keys.length){
+            count = keys.length;
+        }
         for (let i = 0; i < count; i++) {
             if (availableKeys.length === 0) break;
 
@@ -203,7 +218,14 @@ export class BuildingSystem{
 
             this.demolishBuilding(x, y);
         }
-        this.hud.popups.show(this.tutorialText[this.tutorialIndex], "tutorial", this.tutorialIndex);
+        
+
+        let data: DisasterInfo = {
+            disaster: disaster,
+            destroyed: count,
+            loss: 10000,
+        };
+        this.hud.popups.show(data, "disaster");
 
     }
     spendMoney(price: number): number{
