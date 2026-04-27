@@ -51,9 +51,9 @@ export class Game extends Scene
     }
 
     create (){ 
-        /*this.events.on('demolishBuilding', (x: number, y: number) => {
+        this.events.on('demolishBuilding', (x: number, y: number) => {
             this.handleBuildingDemolish(x, y);
-        }, this);*/
+        }, this);
     
         const originalEmit = events.emit;
         events.emit = function (event: string, ...args: any[]) {
