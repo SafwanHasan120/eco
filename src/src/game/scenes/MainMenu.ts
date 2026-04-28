@@ -1,5 +1,6 @@
 import { Scene, GameObjects } from 'phaser';
 import { Game } from './Game.ts';
+import { hasGameState, clearGameState } from '../utils/gameStateStorage';
 
 export class MainMenu extends Scene
 {
@@ -9,6 +10,7 @@ export class MainMenu extends Scene
     startButton: GameObjects.Text;
     scoreButton: GameObjects.Text;
     tutorialButton: GameObjects.Text;
+    continueButton?: GameObjects.Text;
     constructor ()
     {
         super('MainMenu');
@@ -40,7 +42,26 @@ export class MainMenu extends Scene
         }).setOrigin(0.5).setInteractive({ cursor: "pointer" });
 
 
+        if (hasGameState()) {
+            this.continueButton = this.add.text(512, 480, 'Continue', {
+                fontFamily: 'Arial', fontSize: 24, color: '#ffffff',
+                stroke: '#000000', strokeThickness: 4,
+                align: 'center'
+            }).setOrigin(0.5).setInteractive({ cursor: "pointer" });
+
+            this.continueButton.on('pointerdown', () => {
+                this.scene.start('Game');
+            });
+            this.continueButton.on('pointerover', () => {
+                this.continueButton!.setStyle({ fill: '#ff0' });
+            });
+            this.continueButton.on('pointerout', () => {
+                this.continueButton!.setStyle({ fill: '#fff' });
+            });
+        }
+
         this.startButton.on('pointerdown', () => {
+            clearGameState();
             this.scene.start('Game');
         });
 
@@ -53,6 +74,7 @@ export class MainMenu extends Scene
         });
 
         this.tutorialButton.on('pointerdown', () => {
+            clearGameState();
             const gameScene = this.scene.get('Game') as Game;
             gameScene.tutorialState = true;
             this.scene.start('Game');

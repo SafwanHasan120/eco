@@ -1,5 +1,6 @@
 import { Scene } from 'phaser';
 import { saveStats } from '../utils/statsStorage';
+import { clearGameState } from '../utils/gameStateStorage';
 
 export class Win extends Scene
 {
@@ -80,6 +81,7 @@ export class Win extends Scene
             happiness: this.happiness,
             population: this.population
         });
+        clearGameState();
 
         this.input.once('pointerdown', () => {
             this.scene.start('MainMenu');
