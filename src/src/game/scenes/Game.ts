@@ -11,6 +11,16 @@ import { createCoalPlant } from '../objects/BuildingInfo';
 import { createWindTurbine } from '../objects/BuildingInfo';
 import { createPark } from '../objects/BuildingInfo';
 import { events } from '../../events';
+import { saveGameState, loadGameState, ActiveGameSave } from '../utils/gameStateStorage';
+
+const BUILDING_FACTORIES: Record<string, (iden: string) => BuildingInfo> = {
+    residential: createResidentialBuilding,
+    industrial: createIndustrialBuilding,
+    commercial: createCommercialBuilding,
+    coalPlant: createCoalPlant,
+    windTurbine: createWindTurbine,
+    park: createPark,
+};
 
 const building_spacing: number = 68;
 export class Game extends Scene
@@ -39,6 +49,8 @@ export class Game extends Scene
         "Now, you have to survive for 10 minutes without going bankrupt. Make sure to keep your people happy and your city sustainable!"
     ]
     private tutorialIndex: number = 0;
+    private pendingLoad: ActiveGameSave | null = null;
+    private lastSaveAt: number = 0;
 
     constructor ()
     {
@@ -48,6 +60,48 @@ export class Game extends Scene
         this.hud = new HUD(this);
         this.all_buildings = new BuildingSystem(this, this.hud);
         this.gameTimer = 0;
+        this.lastSaveAt = 0;
+        this.pendingLoad = loadGameState();
+        if (this.pendingLoad) {
+            this.gameTimer = this.pendingLoad.gameTimer;
+            this.tutorialState = this.pendingLoad.tutorialState;
+            this.tutorialIndex = this.pendingLoad.tutorialIndex;
+            this.lastSaveAt = this.pendingLoad.gameTimer;
+        }
+    }
+
+    private saveNow(): void {
+        saveGameState({
+            version: 1,
+            gameTimer: this.gameTimer,
+            money: this.all_buildings.money,
+            pollution: this.all_buildings.pollution,
+            debtTimer: this.all_buildings.debtTimer,
+            tutorialState: this.tutorialState,
+            tutorialIndex: this.tutorialIndex,
+            buildings: this.all_buildings.getSaveData(),
+        });
+    }
+
+    private restorePendingLoad(): void {
+        if (!this.pendingLoad) return;
+        const save = this.pendingLoad;
+        for (const entry of save.buildings) {
+            const factory = BUILDING_FACTORIES[entry.type];
+            if (!factory) {
+                console.warn(`Unknown building type in save: ${entry.type}`);
+                continue;
+            }
+            const info = factory(entry.type);
+            const building = new Building(this, entry.x, entry.y, info, this.hud);
+            this.all_buildings.addBuilding(entry.x, entry.y, building);
+            this.add.existing(building);
+        }
+        this.all_buildings.money = save.money;
+        this.all_buildings.pollution = save.pollution;
+        this.all_buildings.debtTimer = save.debtTimer;
+        this.money = save.money;
+        this.pendingLoad = null;
     }
 
     create (){ 
@@ -88,9 +142,11 @@ export class Game extends Scene
             "fps : 0"
         ]);
 
+        this.restorePendingLoad();
+
         if(this.tutorialState){
             this.hud.popups.show(this.tutorialText[this.tutorialIndex], "tutorial");
-               
+
            }
 
         events.on('TUTORIAL_NEXT', this.handleTutorialNext, this);
@@ -114,6 +170,7 @@ export class Game extends Scene
             this.all_buildings.addBuilding(snappedX, snappedY, new Building(this, snappedX, snappedY, this.buildinginfo, this.hud));
             this.add.existing(this.all_buildings.getBuilding(snappedX, snappedY));
             this.all_buildings.spendMoney(this.all_buildings.getBuilding(snappedX, snappedY).stats.cost)
+            this.saveNow();
         })
         
         this.input.keyboard?.on('keydown', (event: KeyboardEvent) => {
@@ -179,8 +236,12 @@ export class Game extends Scene
                 events.emit('DISASTER_EVENT');
             }
        });
-        if(this.gameTimer > 200){
+        if(this.gameTimer > 10){
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.population});
+        }
+        if (this.gameTimer - this.lastSaveAt >= 2) {
+            this.saveNow();
+            this.lastSaveAt = this.gameTimer;
         }
     }
     handleGameOver(){
@@ -189,6 +250,7 @@ export class Game extends Scene
 
     handleBuildingDemolish (x: number, y: number){
         this.all_buildings.demolishBuilding(x, y);
+        this.saveNow();
     }
     tutorialMove(){
         if(this.tutorialIndex == 0) {

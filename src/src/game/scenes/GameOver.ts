@@ -1,4 +1,5 @@
 import { Scene } from 'phaser';
+import { clearGameState } from '../utils/gameStateStorage';
 
 export class GameOver extends Scene
 {
@@ -13,6 +14,7 @@ export class GameOver extends Scene
 
     create ()
     {
+        clearGameState();
         this.camera = this.cameras.main
         this.camera.setBackgroundColor(0xff0000);
         

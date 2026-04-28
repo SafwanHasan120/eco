@@ -3,12 +3,14 @@ import { HUD } from "../UI/HUD";
 import {DisasterInfo} from '../objects/DisasterInfo';
 
 type WorldMap = Record<string, Building>;
+type BuildingOrderEntry = { x: number; y: number; type: string };
 export class BuildingSystem{
     public stored_energy: number = 0;
     public max_storage: number = 0;
     public total_production: number = 0;
     public total_usage: number = 0;
     private worldMap: WorldMap = {};
+    private buildingOrder: BuildingOrderEntry[] = [];
     public money: number = 1000;
     public resCount: number = 0;
     public comCount: number = 0;
@@ -47,6 +49,7 @@ export class BuildingSystem{
         this.total_usage += building.stats.electricityUsage;
         this.total_production += building.stats.electricityGenerator;
         this.worldMap[key] = building;
+        this.buildingOrder.push({ x, y, type: building.stats.type });
         if(building.stats.type === "industrial") {
             this.indCount++;
             this.pollution +=5;
@@ -123,9 +126,15 @@ export class BuildingSystem{
         building.destroy();
 
         delete this.worldMap[key];
+        const orderIdx = this.buildingOrder.findIndex(b => b.x === x && b.y === y);
+        if (orderIdx !== -1) this.buildingOrder.splice(orderIdx, 1);
 
         //console.log(`Building at ${x}, ${y} has been removed.`);
         }
+
+    getSaveData(): BuildingOrderEntry[] {
+        return this.buildingOrder.map(b => ({ ...b }));
+    }
 
     getBuilding(x: number, y: number): Building {
         if (this.worldMap[this.getCoordKey(x, y)] != undefined){
