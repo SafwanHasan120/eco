@@ -236,7 +236,7 @@ export class Game extends Scene
                 events.emit('DISASTER_EVENT');
             }
        });
-        if(this.gameTimer > 10){
+        if(this.gameTimer > 200){
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.population});
         }
         if (this.gameTimer - this.lastSaveAt >= 2) {
