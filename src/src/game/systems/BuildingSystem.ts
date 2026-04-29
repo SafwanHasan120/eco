@@ -153,7 +153,7 @@ export class BuildingSystem{
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;
-                tempMoney += building.makeMoney(this.sustainability, this.happiness, this.population, this.comCount);
+                tempMoney += building.makeMoney(this.sustainability, this.happiness, this.population, this.comCount, this.total_production);
             }
         }
         this.money+= tempMoney/frameRate;
@@ -193,7 +193,7 @@ export class BuildingSystem{
         
         const keys = Object.keys(this.worldMap);
         if (keys.length === 0) return;
-        const factor = ((-1 * (this.sustainability - 30)) * 1.33333 + 10)/100;
+        const factor = (-1 * (this.sustainability - 50))/100;
         const minFactor = factor - 0.1;
         const maxFactor = factor + 0.1;
         console.log(`Disaster factor: ${factor.toFixed(2)}, Min factor: ${minFactor.toFixed(2)}, Max factor: ${maxFactor.toFixed(2)}`);
@@ -207,6 +207,9 @@ export class BuildingSystem{
             disaster = "earthquake";
         } else if(count / keys.length > 0.1){
             disaster = "flood";
+        }
+        else{
+            disaster = "avoided!";
         }
 
 
