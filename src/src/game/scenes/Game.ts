@@ -70,6 +70,10 @@ export class Game extends Scene
         }
     }
 
+    preload(){
+        this.load.image('bg', 'assets/background.png');
+    }
+
     private saveNow(): void {
         saveGameState({
             version: 1,
@@ -105,6 +109,7 @@ export class Game extends Scene
     }
 
     create (){ 
+        this.add.image(0, 0, 'bg').setOrigin(0, 0);
         this.events.on('demolishBuilding', (x: number, y: number) => {
             this.handleBuildingDemolish(x, y);
         }, this);
@@ -123,8 +128,8 @@ export class Game extends Scene
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x00ff00);
 
-        this.background = this.add.image(512, 384, 'background');
-        this.background.setAlpha(0.5);
+        //this.background = this.add.image(512, 384, 'background');
+        //this.background.setAlpha(0.5);
 
         //const bigBuilding = new Building(this, 200, 200, this.default_building);
         //this.add.existing(bigBuilding);
