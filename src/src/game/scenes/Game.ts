@@ -25,7 +25,6 @@ const BUILDING_FACTORIES: Record<string, (iden: string) => BuildingInfo> = {
 const building_spacing: number = 68;
 export class Game extends Scene
 {
-    
     camera: Phaser.Cameras.Scene2D.Camera;
     background: Phaser.GameObjects.Image;
     msg_text : Phaser.GameObjects.Text;
@@ -72,6 +71,7 @@ export class Game extends Scene
 
     preload(){
         this.load.image('bg', 'assets/background.png');
+        this.load.audio('bgm', 'assets/audio/background_music.mp3');
     }
 
     private saveNow(): void {
@@ -109,6 +109,10 @@ export class Game extends Scene
     }
 
     create (){ 
+        this.sound.play('bgm', {
+            loop: true,
+            volume: 0.5
+        });
         this.add.image(0, 0, 'bg').setOrigin(0, 0);
         this.events.on('demolishBuilding', (x: number, y: number) => {
             this.handleBuildingDemolish(x, y);
