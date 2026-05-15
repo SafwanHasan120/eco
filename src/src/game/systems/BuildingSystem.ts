@@ -123,14 +123,26 @@ export class BuildingSystem{
         } else if (building.stats.type === "commercial") {
             this.comCount--;
         }
-        building.destroy();
+
+        building.disableInteractive();
+        building.setDepth(1000);
 
         delete this.worldMap[key];
         const orderIdx = this.buildingOrder.findIndex(b => b.x === x && b.y === y);
         if (orderIdx !== -1) this.buildingOrder.splice(orderIdx, 1);
 
-        //console.log(`Building at ${x}, ${y} has been removed.`);
-        }
+        this.scene.tweens.add({
+            targets: building,
+            alpha: 0,
+            scale: 0.2,
+            angle: 20,
+            duration: 500,
+            ease: 'Power2',
+            onComplete: () => {
+                building.destroy();
+            }
+        });
+    }
 
     getSaveData(): BuildingOrderEntry[] {
         return this.buildingOrder.map(b => ({ ...b }));
