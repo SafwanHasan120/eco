@@ -194,19 +194,23 @@ export class BuildingSystem{
         const keys = Object.keys(this.worldMap);
         if (keys.length === 0) return;
         const factor = ((-1 * (this.sustainability - 30)) * 1.33333 + 10)/100;
-        const minFactor = factor - 0.1;
-        const maxFactor = factor + 0.1;
+
+        const minFactor = Math.max(factor - .1, .05);
+        const maxFactor = Math.min(factor + .1, .6);
         console.log(`Disaster factor: ${factor.toFixed(2)}, Min factor: ${minFactor.toFixed(2)}, Max factor: ${maxFactor.toFixed(2)}`);
-        const min = Math.ceil(keys.length * minFactor);
-        const max = Math.ceil(keys.length * maxFactor);
+        const min = Math.min(Math.ceil(keys.length * minFactor), .6 * keys.length);
+        const max = Math.max(Math.ceil(keys.length * maxFactor), .05 * keys.length);
         let count = Phaser.Math.Between(min, max);
         let disaster: string = "'";
         if(count / keys.length > 0.5){
             disaster = "hurricane";
+            this.scene.sound.play('hurricane', { volume: 0.4});
         } else if(count / keys.length > 0.3){
             disaster = "earthquake";
-        } else if(count / keys.length > 0.1){
+            this.scene.sound.play('earthquake', { volume: 0.4});
+        } else{
             disaster = "flood";
+            this.scene.sound.play('flood', { volume: 0.4});
         }
 
 

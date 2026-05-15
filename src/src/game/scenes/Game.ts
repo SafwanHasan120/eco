@@ -72,6 +72,12 @@ export class Game extends Scene
     preload(){
         this.load.image('bg', 'assets/background.png');
         this.load.audio('bgm', 'assets/audio/background_music.mp3');
+        this.load.audio('build', 'assets/audio/building_build.mp3');
+        this.load.audio('destroy', 'assets/audio/building_destroy.mp3');
+        this.load.audio('switch', 'assets/audio/switch.mp3');
+        this.load.audio('hurricane', 'assets/audio/hurricane.mp3');
+        this.load.audio('earthquake', 'assets/audio/earthquake.mp3');
+        this.load.audio('flood', 'assets/audio/flood.mp3');
     }
 
     private saveNow(): void {
@@ -111,7 +117,7 @@ export class Game extends Scene
     create (){ 
         this.sound.play('bgm', {
             loop: true,
-            volume: 0.5
+            volume: 0.1
         });
         this.add.image(0, 0, 'bg').setOrigin(0, 0);
         this.events.on('demolishBuilding', (x: number, y: number) => {
@@ -176,27 +182,38 @@ export class Game extends Scene
                 //console.log("Building already exists at this location");
                 return;
             }
+            
             this.all_buildings.addBuilding(snappedX, snappedY, new Building(this, snappedX, snappedY, this.buildinginfo, this.hud));
             this.add.existing(this.all_buildings.getBuilding(snappedX, snappedY));
+            this.sound.play('build', { volume: 0.4});
             this.all_buildings.spendMoney(this.all_buildings.getBuilding(snappedX, snappedY).stats.cost)
             this.saveNow();
         })
         
         this.input.keyboard?.on('keydown', (event: KeyboardEvent) => {
+            if (event.repeat) return;
             if (event.key === '1') {
+                this.sound.play('switch', { volume: 2 });
                 this.buildinginfo = createResidentialBuilding("residential");
+                
             } else if (event.key === '2') {
+                this.sound.play('switch', { volume: 2 });
                 this.buildinginfo = createIndustrialBuilding("industrial");
+
             } else if (event.key === '3') {
+                this.sound.play('switch', { volume: 2 });
                 this.buildinginfo = createCommercialBuilding("commercial");
             }
             else if (event.key === '4') {
+                this.sound.play('switch', { volume: 2 });
                 this.buildinginfo = createCoalPlant("coal");
             }
             else if (event.key === '5') {
+                this.sound.play('switch', { volume: 2 });
                 this.buildinginfo = createWindTurbine("wind");
             }
             else if (event.key === '6') {
+                this.sound.play('switch', { volume: 2 });
                 this.buildinginfo = createPark("Park");
             }
         });
@@ -246,6 +263,7 @@ export class Game extends Scene
             }
        });
         if(this.gameTimer > 200){
+            this.sound.stopAll();
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.population});
         }
         if (this.gameTimer - this.lastSaveAt >= 2) {
@@ -255,10 +273,12 @@ export class Game extends Scene
     }
     handleGameOver(){
         this.scene.start('GameOver');
+        this.sound.stopAll();
     }
 
     handleBuildingDemolish (x: number, y: number){
         this.all_buildings.demolishBuilding(x, y);
+        this.sound.play('destroy', { volume: 0.4});
         this.saveNow();
     }
     tutorialMove(){
