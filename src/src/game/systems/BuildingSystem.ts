@@ -201,16 +201,22 @@ export class BuildingSystem{
         const min = Math.min(Math.ceil(keys.length * minFactor), .6 * keys.length);
         const max = Math.max(Math.ceil(keys.length * maxFactor), .05 * keys.length);
         let count = Phaser.Math.Between(min, max);
+        if(count < 1 && keys.length > 0){
+            count = 1;
+        }
         let disaster: string = "'";
         if(count / keys.length > 0.5){
             disaster = "hurricane";
             this.scene.sound.play('hurricane', { volume: 0.4});
+            this.playHurricaneAnimation();
         } else if(count / keys.length > 0.3){
             disaster = "earthquake";
             this.scene.sound.play('earthquake', { volume: 0.4});
+            this.playEarthquakeAnimation();
         } else{
             disaster = "flood";
             this.scene.sound.play('flood', { volume: 0.4});
+            this.playFloodAnimation();
         }
 
 
@@ -240,6 +246,81 @@ export class BuildingSystem{
         };
         this.hud.popups.show(data, "disaster");
 
+    }
+
+    private playHurricaneAnimation() {
+        // Create swirling graphics for hurricane effect
+        const graphics = this.scene.add.graphics();
+        graphics.fillStyle(0x87CEEB, 0.6);
+
+        // Create multiple swirling circles
+        for (let i = 0; i < 10; i++) {
+            const x = Phaser.Math.Between(100, 924);
+            const y = Phaser.Math.Between(100, 668);
+            const radius = Phaser.Math.Between(5, 15);
+
+            graphics.fillCircle(x, y, radius);
+
+            // Animate the circles
+            this.scene.tweens.add({
+                targets: graphics,
+                alpha: 0,
+                duration: 3000,
+                ease: 'Power2',
+                onComplete: () => graphics.destroy()
+            });
+        }
+
+        // Screen shake effect
+        this.scene.cameras.main.shake(3000, 0.01);
+    }
+
+    private playEarthquakeAnimation() {
+        // Screen shake effect
+        this.scene.cameras.main.shake(2000, 0.02);
+
+        // Create dust graphics falling
+        for (let i = 0; i < 20; i++) {
+            const graphics = this.scene.add.graphics();
+            graphics.fillStyle(0x8B4513, 0.5);
+            const x = Phaser.Math.Between(0, 1024);
+            const size = Phaser.Math.Between(2, 8);
+            graphics.fillRect(x, 0, size, size);
+
+            // Animate falling
+            this.scene.tweens.add({
+                targets: graphics,
+                y: 768,
+                alpha: 0,
+                duration: 2000,
+                ease: 'Linear',
+                onComplete: () => graphics.destroy()
+            });
+        }
+    }
+
+    private playFloodAnimation() {
+        // Create water graphics rising from bottom
+        for (let i = 0; i < 15; i++) {
+            const graphics = this.scene.add.graphics();
+            graphics.fillStyle(0x00CED1, 0.7);
+            const x = Phaser.Math.Between(0, 1024);
+            const size = Phaser.Math.Between(3, 10);
+            graphics.fillCircle(x, 768, size);
+
+            // Animate rising
+            this.scene.tweens.add({
+                targets: graphics,
+                y: 0,
+                alpha: 0,
+                duration: 2500,
+                ease: 'Power2',
+                onComplete: () => graphics.destroy()
+            });
+        }
+
+        // Gentle camera shake
+        this.scene.cameras.main.shake(2500, 0.005);
     }
     spendMoney(price: number): number{
         this.money -= price;
