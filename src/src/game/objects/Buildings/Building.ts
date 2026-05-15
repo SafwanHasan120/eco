@@ -3,37 +3,27 @@ import { HUD } from "../../UI/HUD";
 
 export class Building extends Phaser.GameObjects.Container{
     public stats: BuildingInfo;
-    private shape: Phaser.GameObjects.Graphics;
-    private startX: number;
-    private startY: number;
-    private hud!: HUD;
+    private image: Phaser.GameObjects.Image;
+    private hud: HUD;
 
     constructor(scene: Phaser.Scene, x: number, y: number, data: BuildingInfo, hud: HUD) {
         super(scene, x, y);
         this.stats = data;
-        this.shape = scene.add.graphics();
         this.hud = hud;
 
-        this.shape.fillStyle(this.stats.texture, 1);
+        const hitArea = scene.add.rectangle(6, 4, 56, 56, 0x000000, 0).setOrigin(0).setInteractive({ cursor: 'pointer' });
+        this.image = scene.add.image(6, 4, this.stats.texture).setOrigin(0).setDisplaySize(56, 56);
 
-        this.shape.lineStyle(2, 0xffffff, 1);
 
-        this.startX = this.stats.width/2;
-        this.startY = this.stats.height/2;
-
-        this.shape.fillRect(5.5, 5.5, 56, 56); 
-        this.shape.strokeRect(5.5, 5.5, 56, 56);
-        this.add(this.shape);
+        this.add([hitArea, this.image]);
+        this.setSize(56, 56);
         scene.add.existing(this);
-        this.setInteractive(
-            new Phaser.Geom.Rectangle(4, 4, 56, 56),
-            Phaser.Geom.Rectangle.Contains
-        );
-        this.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-            if(pointer.rightButtonDown()) {
+
+        hitArea.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+            if (pointer.rightButtonDown()) {
                 return;
             }
-            hud.popups.show(this, "building");
+            this.hud.popups.show(this, 'building');
         });
     }
     makeMoney(sustainability: number, happiness: number, population: number, comCount: number) : number{

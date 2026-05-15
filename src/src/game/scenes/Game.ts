@@ -71,6 +71,12 @@ export class Game extends Scene
 
     preload(){
         this.load.image('bg', 'assets/background.png');
+        this.load.image('residential', 'assets/residential.png');
+        this.load.image('industrial', 'assets/industrial.png');
+        this.load.image('commercial', 'assets/commercial.png');
+        this.load.image('coal', 'assets/coal.png');
+        this.load.image('wind', 'assets/wind.png');
+        this.load.image('park', 'assets/park.png');
         this.load.audio('bgm', 'assets/audio/background_music.mp3');
         this.load.audio('build', 'assets/audio/building_build.mp3');
         this.load.audio('destroy', 'assets/audio/building_destroy.mp3');
