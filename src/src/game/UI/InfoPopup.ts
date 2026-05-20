@@ -46,12 +46,11 @@ export class InfoPopup extends Phaser.GameObjects.Container{
         const bg = scene.add.rectangle(0, 0, 600, 400, 0x536878).setOrigin(0.5);
 
 
-        const id = scene.add.text(-280, -160, "ID: " + data.stats.id || "No data").setAlign('left');
-        const name = scene.add.text(-280, -120, "Name: " + data.stats.name || "No data").setAlign('left');
-        const cost = scene.add.text(-280, -80, "Cost: " + data.stats.cost || "No data").setAlign('left');
-        const electricityGenerator = scene.add.text(-280, -40, "Electricity Generator: " + data.stats.electricityGenerator || "No data").setAlign('left');
-        const electricityUsage = scene.add.text(-280, 0, "Electricity Usage: " + data.stats.electricityUsage || "No data").setAlign('left');
-        const description = scene.add.text(-280, 40, "Description: " + data.stats.description || "No data").setWordWrapWidth(560).setAlign('left');
+        const name = scene.add.text(-280, -160, "Name: " + data.stats.name || "No data").setAlign('left');
+        const cost = scene.add.text(-280, -120, "Cost: " + data.stats.cost || "No data").setAlign('left');
+        const electricityGenerator = scene.add.text(-280, -80, "Electricity Generator: " + data.stats.electricityGenerator || "No data").setAlign('left');
+        const electricityUsage = scene.add.text(-280, -40, "Electricity Usage: " + data.stats.electricityUsage || "No data").setAlign('left');
+        const description = scene.add.text(-280, 0, "Description: " + data.stats.description || "No data").setWordWrapWidth(560).setAlign('left');
   
 
         //Close button
@@ -83,7 +82,7 @@ export class InfoPopup extends Phaser.GameObjects.Container{
             this.destroy(); 
         });
 
-        this.add([bg, id, name, cost, electricityGenerator, electricityUsage, description, close, demolishContainer]);
+        this.add([bg, name, cost, electricityGenerator, electricityUsage, description, close, demolishContainer]);
         this.setScrollFactor(0);
         }
         
