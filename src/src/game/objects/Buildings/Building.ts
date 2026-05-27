@@ -34,7 +34,7 @@ export class Building extends Phaser.GameObjects.Container{
             return (this.stats.sustainability + sustainability)/4;
         } 
         else if(this.stats.type === "commercial") {
-            if(comCount != 0){
+            if(comCount != 0 && hasEnergy){
                 let ratio = population / comCount;
                 let saturationPoint = 500; 
                 let saturationMultiplier = 1 + Math.min(1, ratio / saturationPoint);
