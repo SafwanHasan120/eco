@@ -12,7 +12,7 @@ const PANEL_H = 560;
 
 // Map area (where the minimap squares are drawn), relative to panel top-left.
 const MAP_X = 30;
-const MAP_Y = 80;
+const MAP_Y = 60;
 const MAP_W = PANEL_W - 60;       // 640
 const MAP_H = MAP_W * (WORLD_H / WORLD_W); // keep world aspect ratio (~480)
 
@@ -34,12 +34,9 @@ export class MapPopup extends Phaser.GameObjects.Container {
         super(scene, scene.scale.width / 2, scene.scale.height / 2);
         this.buildingSystem = buildingSystem;
 
-        // Panel background (origin centered like InfoPopup)
         const bg = scene.add.rectangle(0, 0, PANEL_W, PANEL_H, 0x1a1a2e, 0.97)
-            .setStrokeStyle(2, 0x00d4ff)
             .setOrigin(0.5);
 
-        // Everything else is positioned relative to the panel's top-left corner.
         const left = -PANEL_W / 2;
         const top = -PANEL_H / 2;
 
@@ -51,7 +48,6 @@ export class MapPopup extends Phaser.GameObjects.Container {
             strokeThickness: 4,
         }).setOrigin(0, 0);
 
-        // Close button
         const close = scene.add.text(left + PANEL_W - 30, top + 20, "X", {
             fontFamily: "Arial Black",
             fontSize: "22px",
@@ -61,7 +57,6 @@ export class MapPopup extends Phaser.GameObjects.Container {
         }).setOrigin(0.5, 0).setInteractive({ cursor: "pointer" });
         close.on("pointerdown", () => this.destroy());
 
-        // Map backdrop (the "ground")
         const mapBg = scene.add.rectangle(
             left + MAP_X,
             top + MAP_Y,
@@ -71,11 +66,9 @@ export class MapPopup extends Phaser.GameObjects.Container {
             1
         ).setOrigin(0, 0).setStrokeStyle(1, 0x335533);
 
-        // Graphics layer for the building squares
         this.mapGraphics = scene.add.graphics();
         this.mapGraphics.setPosition(left + MAP_X, top + MAP_Y);
 
-        // Mode toggle buttons (row under the map)
         const btnY = top + MAP_Y + MAP_H + 18;
         const btnW = 170;
         const btnH = 38;
@@ -85,11 +78,11 @@ export class MapPopup extends Phaser.GameObjects.Container {
 
         const modeObjs: Phaser.GameObjects.GameObject[] = [];
         for (const m of MODES) {
-            const rect = scene.add.rectangle(bx, btnY + btnH / 2, btnW, btnH, 0x2a2a4e)
+            const rect = scene.add.rectangle(bx, btnY + btnH / 2 + 15, btnW, btnH, 0x2a2a4e)
                 .setOrigin(0.5)
                 .setStrokeStyle(1, 0x4444aa)
                 .setInteractive({ cursor: "pointer" });
-            const txt = scene.add.text(bx, btnY + btnH / 2, m.label, {
+            const txt = scene.add.text(bx, btnY + btnH / 2 + 15, m.label, {
                 fontFamily: "Arial",
                 fontSize: "16px",
                 color: "#ffffff",
@@ -108,7 +101,6 @@ export class MapPopup extends Phaser.GameObjects.Container {
             bx += btnW + gap;
         }
 
-        // Legend container (filled per-mode)
         this.legendContainer = scene.add.container(left + 20, btnY + btnH + 22);
 
         this.add([bg, title, close, mapBg, this.mapGraphics, ...modeObjs, this.legendContainer]);
@@ -129,14 +121,12 @@ export class MapPopup extends Phaser.GameObjects.Container {
         this.drawLegend();
     }
 
-    // Map a world coordinate to a position inside the minimap area.
     private worldToMap(x: number, y: number): { mx: number; my: number; size: number } {
         const scaleX = MAP_W / WORLD_W;
         const scaleY = MAP_H / WORLD_H;
         return {
             mx: x * scaleX,
             my: y * scaleY,
-            // CELL scaled, minus a 1px gap so squares read as distinct tiles
             size: Math.max(3, CELL * scaleX - 1),
         };
     }
@@ -175,7 +165,6 @@ export class MapPopup extends Phaser.GameObjects.Container {
         }
     }
 
-    // Linear red(low) -> yellow(mid) -> green(high) gradient, clamped.
     private gradient(value: number, min: number, max: number): number {
         const t = Phaser.Math.Clamp((value - min) / (max - min), 0, 1);
         let r: number, gc: number;
@@ -195,8 +184,8 @@ export class MapPopup extends Phaser.GameObjects.Container {
         this.legendContainer.removeAll(true);
 
         const swatch = (x: number, color: number, label: string) => {
-            const rect = this.scene.add.rectangle(x, 0, 16, 16, color).setOrigin(0, 0.5);
-            const txt = this.scene.add.text(x + 22, 0, label, {
+            const rect = this.scene.add.rectangle(x + 170, -580, 16, 16, color).setOrigin(0, 0.5);
+            const txt = this.scene.add.text(x + 192, -580, label, {
                 fontFamily: "Arial",
                 fontSize: "13px",
                 color: "#e0e0ff",

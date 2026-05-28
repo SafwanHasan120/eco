@@ -8,6 +8,7 @@ export class HUD{
     stats: StatPanel
     popups: PopupManager
     private mapIcon: Phaser.GameObjects.Container
+    private buildingSystem?: BuildingSystem
 
     constructor(scene:Phaser.Scene){
         this.scene = scene
@@ -15,10 +16,16 @@ export class HUD{
         this.stats = new StatPanel(scene, [])
         this.popups = new PopupManager(scene)
         this.mapIcon = this.createMapIcon()
+
+        scene.input.keyboard?.on('keydown-M', () => this.openMap())
     }
 
-    // Builds a small drawn "map" button in the top-right corner of the screen.
-    // Click handler is wired later via setMapTarget() once the BuildingSystem exists.
+    private openMap(){
+        if (this.buildingSystem) {
+            this.popups.showMap(this.buildingSystem)
+        }
+    }
+
     private createMapIcon(): Phaser.GameObjects.Container {
         const scene = this.scene
         const size = 48
@@ -30,17 +37,15 @@ export class HUD{
         container.setDepth(150)
 
         const btn = scene.add.rectangle(0, 0, size, size, 0x1a1a2e, 0.95)
-            .setStrokeStyle(2, 0x00d4ff)
             .setInteractive({ cursor: 'pointer' })
 
-        // Simple "folded map" glyph drawn with graphics.
         const g = scene.add.graphics()
         g.lineStyle(2, 0x00d4ff, 1)
         g.strokeRect(-14, -10, 28, 20)
-        g.lineBetween(-14 / 3, -10, -14 / 3, 10)   // left fold
-        g.lineBetween(14 / 3, -10, 14 / 3, 10)     // right fold
+        g.lineBetween(-14 / 3, -10, -14 / 3, 10)  
+        g.lineBetween(14 / 3, -10, 14 / 3, 10)     
         g.fillStyle(0x00d4ff, 1)
-        g.fillCircle(4, 1, 2)                       // a "marker" dot
+        g.fillCircle(4, 1, 2)                       
 
         const label = scene.add.text(0, size / 2 + 2, 'Map', {
             fontFamily: 'Arial',
@@ -54,16 +59,13 @@ export class HUD{
         btn.on('pointerout', () => btn.setFillStyle(0x1a1a2e, 0.95))
 
         container.add([btn, g, label])
-        // Store the hit rect so the click handler can be attached later.
         container.setData('btn', btn)
         return container
     }
 
-    // Connects the map icon to the city's BuildingSystem so clicking opens the map.
     setMapTarget(buildingSystem: BuildingSystem){
+        this.buildingSystem = buildingSystem
         const btn = this.mapIcon.getData('btn') as Phaser.GameObjects.Rectangle
-        btn.on('pointerdown', () => {
-            this.popups.showMap(buildingSystem)
-        })
+        btn.on('pointerdown', () => this.openMap())
     }
 }

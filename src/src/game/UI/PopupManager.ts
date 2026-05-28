@@ -16,7 +16,6 @@ export class PopupManager{
         this.active = new InfoPopup(this.scene, data, type, tutorialIndex);
         this.active.setDepth(1000); // Ensure it is on top of other UI elements
     }
-    // Opens the city map popup, replacing any currently open popup.
     showMap(buildingSystem: BuildingSystem){
         if(this.active){
             this.active.destroy()
