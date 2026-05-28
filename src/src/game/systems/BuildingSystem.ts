@@ -20,7 +20,7 @@ export class BuildingSystem{
     public total_usage: number = 0;
     private worldMap: WorldMap = {};
     private buildingOrder: BuildingOrderEntry[] = [];
-    public money: number = 1000;
+    public money: number = 2000;
     public resCount: number = 0;
     public comCount: number = 0;
     public indCount: number = 0;
@@ -226,7 +226,7 @@ export class BuildingSystem{
             this.debtTimer = 0;
         }
     //sets growth rate based on sustainability and happiness, limits excessive negative growth rates    
-    var r = (this.happiness * 2)/200; 
+    var r = (this.happiness * 2)/50; 
     //console.log(r);
     if (r < 0){
         r *= 0.2;
@@ -246,13 +246,13 @@ export class BuildingSystem{
         
         const keys = Object.keys(this.worldMap);
         if (keys.length === 0) return;
-        const factor = ((-1 * (this.sustainability - 30)) * 1.33333 + 10)/100;
+        const factor = ((-1 * (this.sustainability - 10)) * 1.33333 + 10)/100;
 
-        const minFactor = Math.max(factor - .1, .05);
+        const minFactor = Math.max(factor - .1, .01);
         const maxFactor = Math.min(factor + .1, .6);
         console.log(`Disaster factor: ${factor.toFixed(2)}, Min factor: ${minFactor.toFixed(2)}, Max factor: ${maxFactor.toFixed(2)}`);
         const min = Math.min(Math.ceil(keys.length * minFactor), .6 * keys.length);
-        const max = Math.max(Math.ceil(keys.length * maxFactor), .05 * keys.length);
+        const max = Math.max(Math.ceil(keys.length * maxFactor), .01 * keys.length);
         let count = Phaser.Math.Between(min, max);
         if(count < 1 && keys.length > 0){
             count = 1;

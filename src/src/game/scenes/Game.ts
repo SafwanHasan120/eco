@@ -239,7 +239,9 @@ export class Game extends Scene
     }
     update() {
         // Prepare the new strings based on the EnergySystem state
-       
+       if (this.tutorialState){
+        this.next_disaster_time = this.gameTimer + 30;
+       }
         this.tutorialMove();
         this.gameTimer += 1/this.game.loop.actualFps;
         this.all_buildings.update(this.game.loop.actualFps);
@@ -258,12 +260,13 @@ export class Game extends Scene
     
         // Update the UI panel
         this.stats.updateStats(stats2);
-        /*
+        
         if(this.gameTimer > this.next_disaster_time){
-            this.next_disaster_time += Math.random() * 10 + 10;
+            this.next_disaster_time += Math.random() * 10 + 30;
             events.once('DISASTER_EVENT', this.all_buildings.handleDisaster, this.all_buildings);
             events.emit('DISASTER_EVENT');
-        }*/
+        }
+        /*
        this.input.keyboard?.on('keydown', (event: KeyboardEvent) => {
             if (event.key === 'd' && this.next_disaster_time < this.gameTimer) {
                 this.next_disaster_time = this.gameTimer + 2;
@@ -271,6 +274,7 @@ export class Game extends Scene
                 events.emit('DISASTER_EVENT');
             }
        });
+         */
         if(this.gameTimer > 200){
             this.sound.stopAll();
             this.scene.start('Win', {sustainability: this.all_buildings.sustainability, happiness: this.all_buildings.happiness, population: this.all_buildings.population});
