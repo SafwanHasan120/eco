@@ -122,6 +122,6 @@ export function createPark(iden: string,
             description: "Parks improve citizen happiness while helping the environment. Green spaces reduce heat, absorb pollution, improve air quality, and provide important recreational areas that make dense cities healthier and more livable.",
             texture: 'park',
             happiness: 500, 
-            sustainability: 85,
+            sustainability: 150,
     };
 }
