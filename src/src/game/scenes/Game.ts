@@ -165,6 +165,9 @@ export class Game extends Scene
 
         this.restorePendingLoad();
 
+        // Wire the HUD map icon to this scene's building system.
+        this.hud.setMapTarget(this.all_buildings);
+
         if(this.tutorialState){
             this.hud.popups.show(this.tutorialText[this.tutorialIndex], "tutorial");
 

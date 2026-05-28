@@ -4,6 +4,15 @@ import {DisasterInfo} from '../objects/DisasterInfo';
 
 type WorldMap = Record<string, Building>;
 type BuildingOrderEntry = { x: number; y: number; type: string };
+export type MapBuildingData = {
+    x: number;
+    y: number;
+    type: string;
+    sustainability: number;
+    electricityUsage: number;
+    electricityGenerator: number;
+    makeMoney: number;
+};
 export class BuildingSystem{
     public stored_energy: number = 0;
     public max_storage: number = 0;
@@ -146,6 +155,32 @@ export class BuildingSystem{
 
     getSaveData(): BuildingOrderEntry[] {
         return this.buildingOrder.map(b => ({ ...b }));
+    }
+
+    // Public, read-only snapshot of every placed building for the map popup.
+    // Pulls live per-building stats (which can drift from base values at runtime).
+    getMapData(): MapBuildingData[] {
+        const data: MapBuildingData[] = [];
+        for (const [key, building] of Object.entries(this.worldMap)) {
+            if (!building) continue;
+            const [x, y] = key.split(',').map(Number);
+            data.push({
+                x,
+                y,
+                type: building.stats.type,
+                sustainability: building.stats.sustainability,
+                electricityUsage: building.stats.electricityUsage,
+                electricityGenerator: building.stats.electricityGenerator,
+                makeMoney: building.makeMoney(
+                    this.sustainability,
+                    this.happiness,
+                    this.population,
+                    this.comCount,
+                    this.total_production >= -1 * this.total_usage
+                ),
+            });
+        }
+        return data;
     }
 
     getBuilding(x: number, y: number): Building {
