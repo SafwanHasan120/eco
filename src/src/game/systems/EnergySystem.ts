@@ -14,8 +14,6 @@ export class EnergySystem{
         this.total_usage += building.stats.electricityUsage;
         this.total_production += building.stats.electricityGenerator;
         
-        if (building.stats.storage !== undefined) {
-            this.max_storage += building.stats.storage;
-        }
+
     }
 }

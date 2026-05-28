@@ -55,7 +55,7 @@ export class BuildingSystem{
             this.pollution +=5;
         } else if(building.stats.type === "residential") {
             this.resCount++;
-            this.population += 15;
+            this.population += 500;
         } else if(building.stats.type === "commercial") {
             this.comCount++;
         }
@@ -165,12 +165,18 @@ export class BuildingSystem{
             if (building){
                 tempHappiness += building.stats.happiness;
                 tempSustainability += building.stats.sustainability;
-                tempMoney += building.makeMoney(this.sustainability, this.happiness, this.population, this.comCount);
+                tempMoney += building.makeMoney(this.sustainability, this.happiness, this.population, this.comCount, this.total_production >= -1 * this.total_usage);
             }
         }
         this.money+= tempMoney/frameRate;
         this.money += this.population/(100*frameRate);
-        this.money+=(2*(this.total_production + this.total_usage))/frameRate;
+        if (this.total_production > -1 * this.total_usage){
+            this.money+=((this.total_production + this.total_usage))/frameRate;
+        }
+        else{
+            this.money+=((this.total_production + this.total_usage)*4)/frameRate;
+        }
+        
         this.happiness = tempHappiness/Object.entries(this.worldMap).length;
         this.sustainability = tempSustainability/Object.entries(this.worldMap).length;
         this.sustainability -= this.pollution;
